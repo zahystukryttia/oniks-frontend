@@ -1,7 +1,8 @@
 'use client';
 
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react';
 
+import { usePathname } from '@/lib/i18n/navigation';
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/utils/cn.util';
 
@@ -28,6 +29,7 @@ const Button = ({
   variant = BUTTON_VARIANT.Primary,
   ...rest
 }: TButtonProps) => {
+  const pathname = usePathname();
   const composedClassName = cn(BASE_CLASS, SIZE_CLASS[size], className, VARIANT_CLASS[variant]);
   const targetAttr = openInNewTab ? '_blank' : undefined;
   const relAttr = openInNewTab ? 'noopener noreferrer' : undefined;
@@ -41,8 +43,17 @@ const Button = ({
   }
 
   if (href !== undefined) {
+    const isSamePage = href === pathname;
+
+    const handleSamePageClick = isSamePage
+      ? (e: MouseEvent<HTMLAnchorElement>) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      : undefined;
+
     return (
-      <Link href={href} target={targetAttr} rel={relAttr} className={composedClassName}>
+      <Link href={href} target={targetAttr} rel={relAttr} className={composedClassName} onClick={handleSamePageClick}>
         {children}
       </Link>
     );
