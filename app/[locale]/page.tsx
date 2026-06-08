@@ -1,0 +1,43 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
+
+import { buildMetadata } from '@/lib/seo/buildMetadata';
+import { getGlobal, getHomePage } from '@/lib/strapi/strapi.api';
+import { renderBlock } from '@/sections/sectionRegistry';
+
+type THomePageProps = Readonly<{
+  params: Promise<{ locale: string }>;
+}>;
+
+export const generateMetadata = async ({ params }: THomePageProps): Promise<Metadata> => {
+  const { locale } = await params;
+  const [page, global] = await Promise.all([getHomePage({ locale }), getGlobal({ locale })]);
+
+  if (!page) {
+    return {};
+  }
+
+  return buildMetadata({
+    seo: page.seo,
+    fallbackSeo: global.defaultSeo,
+    fallbackOgImage: global.defaultOgImage,
+    favicon: global.favicon,
+    locale,
+  });
+};
+
+const HomePage = async ({ params }: THomePageProps) => {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const page = await getHomePage({ locale });
+
+  if (!page) {
+    notFound();
+  }
+
+  return <main className="flex flex-1 flex-col">{page.blocks.map((block) => renderBlock(block))}</main>;
+};
+
+export default HomePage;

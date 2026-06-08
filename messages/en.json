@@ -1,0 +1,30 @@
+{
+  "common": {
+    "languageName": "English",
+    "languageShort": "EN",
+    "contact": "Contact",
+    "phone": "Phone",
+    "email": "Email",
+    "menu": "Menu",
+    "learnMore": "Learn more"
+  },
+  "form": {
+    "requiredHint": "Fields marked with * are required",
+    "fields": {
+      "name": "Name",
+      "company": "Company",
+      "objectType": "Object type",
+      "peopleCount": "Number of people",
+      "city": "City",
+      "phone": "Phone",
+      "message": "Brief description"
+    },
+    "errors": {
+      "required": "This field is required",
+      "minPeople": "Enter at least 1 person",
+      "phoneFormat": "Enter a valid phone number"
+    },
+    "success": "Thank you! We will get back to you shortly.",
+    "errorGeneral": "Something went wrong. Please try again or call us."
+  }
+}
