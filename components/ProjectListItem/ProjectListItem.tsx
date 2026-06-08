@@ -170,7 +170,7 @@ const ProjectListItem = ({ item, isReversed = false }: TProjectListItemProps) =>
 
 const SlideMedia = ({ item }: { item: TGalleryItem }) => {
   if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
-    const thumbSrc = item.cover ? resolveStrapiMediaUrl(item.cover.url) : getYouTubeThumbnail(item.videoUrl);
+    const thumbSrc = item.cover ? (resolveStrapiMediaUrl(item.cover.url) ?? null) : getYouTubeThumbnail(item.videoUrl);
     return (
       <>
         {thumbSrc && <Image src={thumbSrc} alt="" fill sizes="100vw" className="object-cover" draggable={false} />}
@@ -185,7 +185,7 @@ const SlideMedia = ({ item }: { item: TGalleryItem }) => {
   if (!file) return null;
 
   const isVideo = isStrapiVideo(file);
-  const url = resolveStrapiMediaUrl(file.url);
+  const url = resolveStrapiMediaUrl(file.url)!;
 
   if (isVideo) {
     return <video src={url} muted playsInline preload="metadata" tabIndex={-1} className={SLIDE_VIDEO_CLASS} />;
@@ -198,7 +198,7 @@ const SlideMedia = ({ item }: { item: TGalleryItem }) => {
 
 const MainPreview = ({ item }: { item: TGalleryItem }) => {
   if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
-    const thumbSrc = item.cover ? resolveStrapiMediaUrl(item.cover.url) : getYouTubeThumbnail(item.videoUrl);
+    const thumbSrc = item.cover ? (resolveStrapiMediaUrl(item.cover.url) ?? null) : getYouTubeThumbnail(item.videoUrl);
     return (
       <>
         {thumbSrc && <Image src={thumbSrc} alt="" fill sizes="662px" className="object-cover" draggable={false} />}
@@ -213,7 +213,7 @@ const MainPreview = ({ item }: { item: TGalleryItem }) => {
   if (!file) return null;
 
   const isVideo = isStrapiVideo(file);
-  const url = resolveStrapiMediaUrl(file.url);
+  const url = resolveStrapiMediaUrl(file.url)!;
 
   if (isVideo) {
     return (
@@ -236,14 +236,14 @@ const ThumbnailPreview = ({ item }: { item: TGalleryItem }) => {
   let isVideo = false;
 
   if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
-    thumbSrc = item.cover ? resolveStrapiMediaUrl(item.cover.url) : getYouTubeThumbnail(item.videoUrl);
+    thumbSrc = item.cover ? (resolveStrapiMediaUrl(item.cover.url) ?? null) : getYouTubeThumbnail(item.videoUrl);
     isVideo = true;
   } else if (item.file) {
     isVideo = isStrapiVideo(item.file);
     if (item.cover) {
-      thumbSrc = resolveStrapiMediaUrl(item.cover.url);
+      thumbSrc = resolveStrapiMediaUrl(item.cover.url) ?? null;
     } else if (!isVideo) {
-      thumbSrc = resolveStrapiMediaUrl(item.file.url);
+      thumbSrc = resolveStrapiMediaUrl(item.file.url) ?? null;
     }
   }
 

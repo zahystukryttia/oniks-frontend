@@ -69,7 +69,7 @@ const CtaBannerSection = async ({ data }: TCtaBannerSectionProps) => {
             <>
               <div className={BACKGROUND_WRAPPER_CLASS}>
                 <Image
-                  src={resolveStrapiMediaUrl(backgroundImage.url)}
+                  src={resolveStrapiMediaUrl(backgroundImage.url)!}
                   alt={backgroundImage.alternativeText ?? ''}
                   width={backgroundImage.width ?? DEFAULT_BACKGROUND_WIDTH}
                   height={backgroundImage.height ?? DEFAULT_BACKGROUND_HEIGHT}

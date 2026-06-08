@@ -194,7 +194,9 @@ const SocialsBlock = ({ socials, label }: TSocialsBlockProps) => (
             className={SOCIAL_LINK_CLASS}
             aria-label={social.name}
           >
-            <Image src={resolveStrapiMediaUrl(social.icon.url)} alt="" width={30} height={30} aria-hidden="true" />
+            {social.icon?.url && (
+              <Image src={resolveStrapiMediaUrl(social.icon.url)!} alt="" width={30} height={30} aria-hidden="true" />
+            )}
           </a>
         </li>
       ))}

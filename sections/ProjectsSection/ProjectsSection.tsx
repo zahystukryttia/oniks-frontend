@@ -1,5 +1,3 @@
-'use client';
-
 import Container from '@/components/Container/Container';
 import Reveal from '@/components/Motion/Reveal';
 import ProjectListItem from '@/components/ProjectListItem/ProjectListItem';

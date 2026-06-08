@@ -120,6 +120,7 @@ const getCtaBlockBySlug = async ({ slug, locale }: { slug: string; locale: strin
         primaryCta: true,
         secondaryCta: true,
         backgroundImage: true,
+        contacts: { populate: '*' },
       },
       pagination: { pageSize: 1 },
     },

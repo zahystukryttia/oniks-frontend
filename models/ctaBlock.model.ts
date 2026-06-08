@@ -1,7 +1,7 @@
 import type { TNullable } from '@/types/utility.type';
 
 import type { TStrapiMedia } from './media.model';
-import type { TSharedButton } from './shared.model';
+import type { TSharedButton, TStrapiContacts } from './shared.model';
 
 type TCtaBlock = {
   id: number;
@@ -13,6 +13,7 @@ type TCtaBlock = {
   primaryCta: TNullable<TSharedButton>;
   secondaryCta: TNullable<TSharedButton>;
   backgroundImage: TNullable<TStrapiMedia>;
+  contacts: TNullable<TStrapiContacts>;
   locale: string;
   createdAt: string;
   updatedAt: string;

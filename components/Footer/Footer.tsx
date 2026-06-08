@@ -123,14 +123,16 @@ const Footer = async ({ locale }: TFooterProps) => {
                         aria-label={social.name}
                         className="focus-visible:outline-accent-lemon transition-opacity hover:opacity-70"
                       >
-                        <Image
-                          src={resolveStrapiMediaUrl(social.icon.url)}
-                          alt=""
-                          width={social.icon.width ?? SOCIAL_ICON_FALLBACK_SIZE}
-                          height={social.icon.height ?? SOCIAL_ICON_FALLBACK_SIZE}
-                          className="size-6"
-                          aria-hidden="true"
-                        />
+                        {social.icon?.url && (
+                          <Image
+                            src={resolveStrapiMediaUrl(social.icon.url)!}
+                            alt=""
+                            width={social.icon.width ?? SOCIAL_ICON_FALLBACK_SIZE}
+                            height={social.icon.height ?? SOCIAL_ICON_FALLBACK_SIZE}
+                            className="size-6"
+                            aria-hidden="true"
+                          />
+                        )}
                       </a>
                     </li>
                   ))}

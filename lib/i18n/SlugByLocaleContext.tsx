@@ -19,13 +19,22 @@ const SlugByLocaleProvider = ({ initialValue, children }: TSlugByLocaleProviderP
   const pathname = usePathname();
   const activeLocale = useLocale();
   const [slugByLocale, setSlugByLocale] = useState(initialValue);
-  const isFirstRender = useRef(true);
+
+  // Track the last pathname/locale we fetched for so we can skip re-fetching
+  // when the effect fires on initial mount (and on React 18 Strict Mode remount).
+  // We intentionally do NOT update these refs in the "skip" branch — that way
+  // any real navigation away and back still triggers a fresh fetch.
+  const lastFetchedPathname = useRef(pathname);
+  const lastFetchedLocale = useRef(activeLocale);
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
+    // Same page as when we last fetched (or initial mount) — nothing to do.
+    if (pathname === lastFetchedPathname.current && activeLocale === lastFetchedLocale.current) {
       return;
     }
+
+    lastFetchedPathname.current = pathname;
+    lastFetchedLocale.current = activeLocale;
 
     const controller = new AbortController();
 

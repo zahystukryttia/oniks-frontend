@@ -30,10 +30,12 @@ const Logo = ({ brandLogo, className, priority = false, variant = LOGO_VARIANT.D
   const useDarkIcon = variant === LOGO_VARIANT.Dark && brandLogo.iconDark !== null;
   const iconSource = useDarkIcon ? brandLogo.iconDark! : brandLogo.icon;
 
+  if (!iconSource?.url) return null;
+
   return (
     <Link href={brandLogo.href} className={cn(ROOT_CLASS, className)}>
       <Image
-        src={resolveStrapiMediaUrl(iconSource.url)}
+        src={resolveStrapiMediaUrl(iconSource.url)!}
         alt={brandLogo.alt}
         width={iconSource.width ?? LOGO_FALLBACK_DIMENSION}
         height={iconSource.height ?? LOGO_FALLBACK_DIMENSION}

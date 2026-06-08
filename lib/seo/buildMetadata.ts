@@ -21,7 +21,7 @@ const buildMetadata = ({ favicon, fallbackOgImage, fallbackSeo, locale, seo }: T
   const preventIndexing = seo?.preventIndexing ?? false;
 
   const ogMedia = seo?.metaImage ?? fallbackOgImage;
-  const ogImageUrl = ogMedia ? resolveStrapiMediaUrl(ogMedia.url) : undefined;
+  const ogImageUrl = ogMedia ? (resolveStrapiMediaUrl(ogMedia.url) ?? undefined) : undefined;
   const ogImage = ogImageUrl
     ? [
         {
@@ -33,7 +33,7 @@ const buildMetadata = ({ favicon, fallbackOgImage, fallbackSeo, locale, seo }: T
       ]
     : undefined;
 
-  const faviconUrl = favicon ? resolveStrapiMediaUrl(favicon.url) : undefined;
+  const faviconUrl = favicon ? (resolveStrapiMediaUrl(favicon.url) ?? undefined) : undefined;
 
   return {
     title,

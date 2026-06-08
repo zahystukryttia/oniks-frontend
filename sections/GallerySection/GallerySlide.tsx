@@ -55,7 +55,7 @@ const GallerySlide = ({ item, onClick }: TGallerySlideProps) => {
   if (!file) return null;
 
   const isVideo = isStrapiVideo(file);
-  const url = resolveStrapiMediaUrl(file.url);
+  const url = resolveStrapiMediaUrl(file.url)!;
 
   return (
     <button
@@ -68,7 +68,7 @@ const GallerySlide = ({ item, onClick }: TGallerySlideProps) => {
         <>
           {item.cover ? (
             <Image
-              src={resolveStrapiMediaUrl(item.cover.url)}
+              src={resolveStrapiMediaUrl(item.cover.url)!}
               alt=""
               fill
               sizes="(min-width: 1024px) 590px, 100vw"

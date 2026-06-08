@@ -44,7 +44,7 @@ const FeatureCard = ({
         {icon && (
           <div className={MEDALLION_CLASS.iconWrapper}>
             <Image
-              src={resolveStrapiMediaUrl(icon.url)}
+              src={resolveStrapiMediaUrl(icon.url)!}
               alt=""
               width={icon.width ?? DEFAULT_ICON_DIMENSION}
               height={icon.height ?? DEFAULT_ICON_DIMENSION}
@@ -75,7 +75,7 @@ const FeatureCard = ({
           )}
         >
           <Image
-            src={resolveStrapiMediaUrl(icon.url)}
+            src={resolveStrapiMediaUrl(icon.url)!}
             alt=""
             width={icon.width ?? DEFAULT_ICON_DIMENSION}
             height={icon.height ?? DEFAULT_ICON_DIMENSION}

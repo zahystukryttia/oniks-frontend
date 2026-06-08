@@ -157,7 +157,7 @@ const ModalMediaItem = ({ item }: { item: TGalleryItem }) => {
   if (!file) return null;
 
   const isVideo = isStrapiVideo(file);
-  const url = resolveStrapiMediaUrl(file.url);
+  const url = resolveStrapiMediaUrl(file.url)!;
 
   if (isVideo) {
     return (
@@ -200,14 +200,14 @@ const ModalThumbnail = ({
   let isVideo = false;
 
   if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
-    thumbSrc = item.cover ? resolveStrapiMediaUrl(item.cover.url) : getYouTubeThumbnail(item.videoUrl);
+    thumbSrc = item.cover ? (resolveStrapiMediaUrl(item.cover.url) ?? null) : getYouTubeThumbnail(item.videoUrl);
     isVideo = true;
   } else if (item.file) {
     isVideo = isStrapiVideo(item.file);
     if (item.cover) {
-      thumbSrc = resolveStrapiMediaUrl(item.cover.url);
+      thumbSrc = resolveStrapiMediaUrl(item.cover.url) ?? null;
     } else if (!isVideo) {
-      thumbSrc = resolveStrapiMediaUrl(item.file.url);
+      thumbSrc = resolveStrapiMediaUrl(item.file.url) ?? null;
     }
   }
 

@@ -40,6 +40,20 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
 
   const { model, event } = payload;
 
+  // Media replacement affects any content type — revalidate everything
+  if (event.startsWith('media.')) {
+    const allTags = Object.values(MODEL_TO_TAGS).flat();
+    const uniqueTags = [...new Set(allTags)];
+
+    for (const tag of uniqueTags) {
+      revalidateTag(tag, {});
+    }
+
+    console.log(`[revalidate] ${event} on media → invalidated all tags: ${uniqueTags.join(', ')}`);
+
+    return NextResponse.json({ revalidated: true, tags: uniqueTags });
+  }
+
   if (!event.startsWith('entry.')) {
     return NextResponse.json({ revalidated: false, reason: 'Non-entry event ignored' });
   }

@@ -8,7 +8,9 @@ import type { TVideoSectionProps } from './VideoSection.types';
 const VideoSection = ({ data }: TVideoSectionProps) => {
   const { video } = data;
 
-  const videoUrl = resolveStrapiMediaUrl(video.url);
+  if (!video?.url) return null;
+
+  const videoUrl = resolveStrapiMediaUrl(video.url)!;
 
   return (
     <SectionWrapper className={SECTION_CLASS}>

@@ -14,7 +14,6 @@ type TShelterTypeCard = {
   image: TNullable<TStrapiMedia>;
   shortSpecs: TStrapiShortSpec[];
   shelterClassification: TStrapiShortSpec[];
-  featuredLabel: TNullable<string>;
   featured: boolean;
 };
 

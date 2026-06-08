@@ -18,14 +18,14 @@ const DEFAULT_ICON_DIMENSION = 40;
 
 const CertificateCard = ({ item, buttonLabel }: TCertificateCardProps) => {
   const { icon, title, description, file } = item;
-  const fileUrl = resolveStrapiMediaUrl(file.url);
+  const fileUrl = file?.url ? resolveStrapiMediaUrl(file.url) : null;
 
   return (
     <article className={CARD_CLASS}>
       {icon && (
         <div className={CARD_ICON_WRAPPER_CLASS}>
           <Image
-            src={resolveStrapiMediaUrl(icon.url)}
+            src={resolveStrapiMediaUrl(icon.url)!}
             alt=""
             width={icon.width ?? DEFAULT_ICON_DIMENSION}
             height={icon.height ?? DEFAULT_ICON_DIMENSION}
@@ -39,11 +39,13 @@ const CertificateCard = ({ item, buttonLabel }: TCertificateCardProps) => {
         <h3 className={CARD_TITLE_CLASS}>{title}</h3>
         {description && <p className={CARD_DESCRIPTION_CLASS}>{description}</p>}
 
-        <div className={CARD_BUTTON_WRAPPER_CLASS}>
-          <a href={fileUrl} target="_blank" rel="noopener noreferrer" className={CARD_BUTTON_CLASS}>
-            {buttonLabel}
-          </a>
-        </div>
+        {fileUrl && (
+          <div className={CARD_BUTTON_WRAPPER_CLASS}>
+            <a href={fileUrl} target="_blank" rel="noopener noreferrer" className={CARD_BUTTON_CLASS}>
+              {buttonLabel}
+            </a>
+          </div>
+        )}
       </div>
     </article>
   );

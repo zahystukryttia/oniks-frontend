@@ -58,7 +58,7 @@ const HeroSection = ({ data }: THeroSectionProps) => {
 
   const mediaIsVideo = media !== null && isStrapiVideo(media);
   const mediaUrl = media ? resolveStrapiMediaUrl(media.url) : null;
-  const posterUrl = mediaPoster ? resolveStrapiMediaUrl(mediaPoster.url) : undefined;
+  const posterUrl = mediaPoster ? (resolveStrapiMediaUrl(mediaPoster.url) ?? undefined) : undefined;
   const backgroundUrl = backgroundImage ? resolveStrapiMediaUrl(backgroundImage.url) : null;
 
   const hasCtas = primaryCta !== null || secondaryCta !== null;
