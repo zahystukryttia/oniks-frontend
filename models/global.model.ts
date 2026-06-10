@@ -41,6 +41,7 @@ type TStrapiTopBanner = {
 type TStrapiFooterColumn = {
   id: number;
   title: string;
+  titleHref: TNullable<string>;
   items: TStrapiNavItem[];
 };
 
@@ -53,6 +54,7 @@ type TStrapiFooter = {
   legalLinks: TStrapiLink[];
   contactsOverride: TNullable<TStrapiContacts>;
   contactsColumnTitle: TNullable<string>;
+  contactsColumnTitleHref: TNullable<string>;
   socialsColumnTitle: TNullable<string>;
 };
 

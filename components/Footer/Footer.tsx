@@ -3,7 +3,6 @@ import { Fragment } from 'react';
 
 import Container from '@/components/Container/Container';
 import Logo from '@/components/Logo/Logo';
-import { Link } from '@/lib/i18n/navigation';
 import { getGlobal } from '@/lib/strapi/strapi.api';
 import { resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 import { cn } from '@/utils/cn.util';
@@ -22,11 +21,13 @@ import {
   LEGAL_LIST_CLASS,
   NAV_LINK_CLASS,
   NAV_TITLE_CLASS,
+  NAV_TITLE_LINK_CLASS,
   ROOT_CLASS,
   SOCIAL_ROW_CLASS,
   TOP_GRID_CLASS,
 } from './Footer.styles';
 import type { TFooterProps } from './Footer.types';
+import FooterLink from './FooterLink';
 
 const SOCIAL_ICON_FALLBACK_SIZE = 18;
 
@@ -66,18 +67,26 @@ const Footer = async ({ locale }: TFooterProps) => {
                 <div className="flex flex-col items-center gap-8 md:flex-row md:items-start 2xl:gap-27.5">
                   {columns.map((column) => (
                     <div key={column.id} className="flex flex-col items-center gap-4 md:items-start">
-                      <h3 className={NAV_TITLE_CLASS}>{column.title}</h3>
+                      <h3 className={NAV_TITLE_CLASS}>
+                        {column.titleHref ? (
+                          <FooterLink href={column.titleHref} className={NAV_TITLE_LINK_CLASS}>
+                            {column.title}
+                          </FooterLink>
+                        ) : (
+                          column.title
+                        )}
+                      </h3>
                       <ul className="grid grid-flow-col grid-rows-2 gap-x-10 gap-y-4 text-center md:items-start md:text-start">
                         {column.items.map((item) => (
                           <li key={item.id}>
-                            <Link
+                            <FooterLink
                               href={item.href}
                               className={NAV_LINK_CLASS}
                               target={item.isExternal ? '_blank' : undefined}
                               rel={item.isExternal ? 'noopener noreferrer' : undefined}
                             >
                               {item.label}
-                            </Link>
+                            </FooterLink>
                           </li>
                         ))}
                       </ul>
@@ -88,7 +97,17 @@ const Footer = async ({ locale }: TFooterProps) => {
 
               {hasContacts && (
                 <div className={CONTACTS_COLUMN_CLASS}>
-                  {contactsColumnTitle && <h3 className={CONTACTS_TITLE_CLASS}>{contactsColumnTitle}</h3>}
+                  {contactsColumnTitle && (
+                    <h3 className={CONTACTS_TITLE_CLASS}>
+                      {footer?.contactsColumnTitleHref ? (
+                        <FooterLink href={footer.contactsColumnTitleHref} className={NAV_TITLE_LINK_CLASS}>
+                          {contactsColumnTitle}
+                        </FooterLink>
+                      ) : (
+                        contactsColumnTitle
+                      )}
+                    </h3>
+                  )}
                   <ul className={CONTACTS_LIST_CLASS}>
                     {contacts!.phones.map((phone) => (
                       <li key={phone.id}>
@@ -156,14 +175,14 @@ const Footer = async ({ locale }: TFooterProps) => {
                         <li aria-hidden="true" className="hidden size-1.5 shrink-0 rounded-full bg-current lg:block" />
                       )}
                       <li>
-                        <Link
+                        <FooterLink
                           href={link.href}
                           className={LEGAL_LINK_CLASS}
                           target={link.isExternal ? '_blank' : undefined}
                           rel={link.isExternal ? 'noopener noreferrer' : undefined}
                         >
                           {link.label}
-                        </Link>
+                        </FooterLink>
                       </li>
                     </Fragment>
                   ))}

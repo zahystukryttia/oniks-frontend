@@ -14,12 +14,17 @@ const NAV_COLUMN_CLASS = 'flex flex-col gap-3';
 
 const NAV_TITLE_CLASS = 'text-text-inverse text-body font-bold';
 
+const NAV_TITLE_LINK_CLASS =
+  'underline decoration-transparent transition-[text-decoration-color] ' +
+  'hover:decoration-white ' +
+  'focus-visible:outline-none focus-visible:decoration-white';
+
 const NAV_LIST_CLASS = 'flex flex-col gap-2';
 
 const NAV_LINK_CLASS =
-  'text-white/80 text-body-sm font-extralight transition-colors ' +
-  'hover:text-text-inverse ' +
-  'focus-visible:outline-none focus-visible:underline focus-visible:text-text-inverse';
+  'text-white/80 text-body-sm font-extralight underline decoration-transparent transition-[color,text-decoration-color] ' +
+  'hover:text-text-inverse hover:decoration-white ' +
+  'focus-visible:outline-none focus-visible:decoration-white focus-visible:text-text-inverse';
 
 const CONTACTS_COLUMN_CLASS = 'flex flex-col gap-3 lg:col-span-3 items-center md:items-start min-w-[160px]!';
 
@@ -28,9 +33,9 @@ const CONTACTS_TITLE_CLASS = NAV_TITLE_CLASS;
 const CONTACTS_LIST_CLASS = 'flex flex-col gap-2 items-center md:items-start';
 
 const CONTACT_LINK_CLASS =
-  'text-white/80 text-body-sm font-extralight transition-colors ' +
-  'hover:text-text-inverse ' +
-  'focus-visible:outline-none focus-visible:underline focus-visible:text-text-inverse';
+  'text-white/80 text-body-sm font-extralight underline decoration-transparent transition-[color,text-decoration-color] ' +
+  'hover:text-text-inverse hover:decoration-white ' +
+  'focus-visible:outline-none focus-visible:decoration-white focus-visible:text-text-inverse';
 
 const CONTACT_TEXT_CLASS = 'text-white/70 text-body-sm font-extralight';
 
@@ -53,6 +58,7 @@ export {
   NAV_COLUMNS_WRAPPER_CLASS,
   NAV_COLUMN_CLASS,
   NAV_TITLE_CLASS,
+  NAV_TITLE_LINK_CLASS,
   NAV_LIST_CLASS,
   NAV_LINK_CLASS,
   CONTACTS_COLUMN_CLASS,
