@@ -2,7 +2,7 @@
 
 import * as Dialog from '@radix-ui/react-dialog';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import ArrowIcon from '@/components/ArrowIcon/ArrowIcon';
 import CloseIcon from '@/components/icons/CloseIcon';
@@ -211,8 +211,17 @@ const ModalThumbnail = ({
     }
   }
 
+  const ref = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isActive && ref.current) {
+      ref.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  }, [isActive]);
+
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onClick}
       style={{ width: 190, height: 130 }}

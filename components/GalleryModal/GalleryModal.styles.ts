@@ -29,10 +29,10 @@ const MEDIA_WRAPPER_CLASS = 'relative aspect-video w-full overflow-hidden [borde
 
 const THUMBNAIL_STRIP_CLASS = 'flex items-center gap-2';
 
-const THUMBNAIL_LIST_CLASS = 'flex flex-1 gap-2';
+const THUMBNAIL_LIST_CLASS = 'flex flex-1 gap-2 overflow-x-auto min-w-0 scrollbar-none';
 
 const THUMBNAIL_BASE_CLASS =
-  'relative shrink-0 cursor-pointer overflow-hidden [border-radius:var(--radius-lg)] border-2 transition-colors';
+  'relative shrink-0 cursor-pointer overflow-hidden [border-radius:var(--radius-lg)] border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lemon';
 
 const THUMBNAIL_ACTIVE_CLASS = 'border-accent-lemon';
 
