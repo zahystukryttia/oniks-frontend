@@ -1,11 +1,11 @@
 import { getLocale } from 'next-intl/server';
 
-import Button from '@/components/Button/Button';
 import Carousel from '@/components/Carousel/Carousel';
 import Container from '@/components/Container/Container';
 import Reveal from '@/components/Motion/Reveal';
 import RichText from '@/components/RichText/RichText';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import ShelterTypeCard from '@/components/ShelterTypeCard/ShelterTypeCard';
 import ShelterTypeListCard from '@/components/ShelterTypeListCard/ShelterTypeListCard';
 import { getGlobal } from '@/lib/strapi/strapi.api';
@@ -86,15 +86,7 @@ const ShelterTypesSection = async ({ data }: TShelterTypesSectionProps) => {
                     {inlineCtaTitle && <h3 className={INLINE_CTA_TITLE_CLASS}>{inlineCtaTitle}</h3>}
                     {inlineCtaSubtitle && <p className={INLINE_CTA_SUBTITLE_CLASS}>{inlineCtaSubtitle}</p>}
                   </div>
-                  <Button
-                    href={inlineCta.href}
-                    variant={inlineCta.variant}
-                    isExternal={inlineCta.isExternal}
-                    openInNewTab={inlineCta.openInNewTab}
-                    className={INLINE_CTA_BUTTON_CLASS}
-                  >
-                    {inlineCta.label}
-                  </Button>
+                  <SharedCtaButton cta={inlineCta} className={INLINE_CTA_BUTTON_CLASS} />
                 </div>
               </Reveal>
             )}

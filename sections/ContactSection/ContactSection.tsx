@@ -34,19 +34,7 @@ import {
 import type { TContactSectionProps } from './ContactSection.types';
 
 const ContactSection = async ({ data }: TContactSectionProps) => {
-  const {
-    title,
-    description,
-    submitLabel,
-    successMessage,
-    phonesLabel,
-    emailLabel,
-    facilitiesLabel,
-    facilities,
-    socialsLabel,
-    contactCard,
-    options,
-  } = data;
+  const { phonesLabel, emailLabel, facilitiesLabel, facilities, socialsLabel, contactCard, options } = data;
 
   const locale = await getLocale();
   const t = await getTranslations('common');
@@ -54,9 +42,7 @@ const ContactSection = async ({ data }: TContactSectionProps) => {
 
   const contacts = global.contacts;
   const socials = global.socials;
-
-  const resolvedSubmitLabel = submitLabel ?? t('learnMore');
-  const resolvedSuccessMessage = successMessage ?? '';
+  const contactForm = global.contactForm;
 
   return (
     <SectionWrapper options={options}>
@@ -80,11 +66,16 @@ const ContactSection = async ({ data }: TContactSectionProps) => {
 
           {}
           <Reveal className={FORM_COLUMN_CLASS} amount={0}>
-            <header className={FORM_HEADER_CLASS}>
-              {title && <h2 className={FORM_TITLE_CLASS}>{title}</h2>}
-              {description && <p className={FORM_DESCRIPTION_CLASS}>{description}</p>}
-            </header>
-            <ContactForm submitLabel={resolvedSubmitLabel} successMessage={resolvedSuccessMessage} />
+            {(contactForm?.title || contactForm?.description) && (
+              <header className={FORM_HEADER_CLASS}>
+                {contactForm.title && <h2 className={FORM_TITLE_CLASS}>{contactForm.title}</h2>}
+                {contactForm.description && <p className={FORM_DESCRIPTION_CLASS}>{contactForm.description}</p>}
+              </header>
+            )}
+            <ContactForm
+              submitLabel={contactForm?.submitLabel ?? t('learnMore')}
+              successMessage={contactForm?.successMessage ?? ''}
+            />
           </Reveal>
         </div>
       </Container>

@@ -2,13 +2,12 @@
 
 import { useState } from 'react';
 
-import Button from '@/components/Button/Button';
-import { BUTTON_SIZE } from '@/components/Button/Button.constants';
 import Carousel from '@/components/Carousel/Carousel';
 import Container from '@/components/Container/Container';
 import GalleryModal from '@/components/GalleryModal/GalleryModal';
 import Reveal from '@/components/Motion/Reveal';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 
 import { CTA_WRAPPER_CLASS, HEADER_WRAPPER_CLASS, SUBTITLE_CLASS, TITLE_CLASS } from './GallerySection.styles';
 import type { TGallerySectionProps } from './GallerySection.types';
@@ -51,15 +50,7 @@ const GallerySection = ({ data }: TGallerySectionProps) => {
 
           {viewAllCta && (
             <Reveal as="div" className={CTA_WRAPPER_CLASS}>
-              <Button
-                href={viewAllCta.href}
-                size={BUTTON_SIZE.Lg}
-                variant={viewAllCta.variant}
-                isExternal={viewAllCta.isExternal}
-                openInNewTab={viewAllCta.openInNewTab}
-              >
-                {viewAllCta.label}
-              </Button>
+              <SharedCtaButton cta={viewAllCta} size="lg" />
             </Reveal>
           )}
         </Container>

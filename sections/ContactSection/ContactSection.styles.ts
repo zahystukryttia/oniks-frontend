@@ -23,10 +23,10 @@ export const FORM_TITLE_CLASS = 'font-display font-bold leading-[1.4] tracking-[
 export const FORM_DESCRIPTION_CLASS = 'text-[18px] font-[200] leading-[1.6]';
 export const FORM_REQUIRED_HINT_CLASS = 'text-[14px] font-[200] leading-[1.6] text-text-secondary';
 
-export const FORM_GRID_CLASS = 'grid grid-cols-1 gap-y-[20px] gap-x-4 sm:grid-cols-2';
+export const FORM_GRID_CLASS = 'grid grid-cols-1 gap-y-[28px] gap-x-4 sm:grid-cols-2';
 export const FORM_FULL_WIDTH_CLASS = 'sm:col-span-2';
 
-export const INPUT_WRAPPER_CLASS = 'flex flex-col gap-1';
+export const INPUT_WRAPPER_CLASS = 'relative flex flex-col gap-1';
 export const LABEL_CLASS = 'text-[13px] font-medium text-text-secondary';
 export const LABEL_ERROR_CLASS = 'text-red-500';
 export const INPUT_CLASS =
@@ -34,4 +34,4 @@ export const INPUT_CLASS =
 export const INPUT_ERROR_CLASS = 'border-[0.56px] border-red-500 focus:border-red-500';
 export const TEXTAREA_CLASS =
   'w-full resize-none rounded-2xl border-[0.56px] border-[rgba(26,26,26,0.2)] px-5 py-3.5 font-sans font-normal text-[14px] text-primary-main placeholder:font-sans placeholder:font-normal placeholder:text-[14px] placeholder:text-[rgba(26,26,26,0.5)] outline-none transition focus:border-[0.56px] focus:border-primary-main';
-export const ERROR_MSG_CLASS = 'mt-1 pl-5 font-sans font-[200] text-[12px] text-red-500';
+export const ERROR_MSG_CLASS = 'absolute top-full left-0 pl-5 font-sans font-[200] text-[12px] text-red-500';

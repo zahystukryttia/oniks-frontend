@@ -1,9 +1,9 @@
-import Button from '@/components/Button/Button';
 import Carousel from '@/components/Carousel/Carousel';
 import Container from '@/components/Container/Container';
 import FeatureCard from '@/components/FeatureCard/FeatureCard';
 import Reveal from '@/components/Motion/Reveal';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import { cn } from '@/utils/cn.util';
 
 import {
@@ -53,28 +53,8 @@ const MedallionFeaturesSection = ({ data }: TMedallionFeaturesSectionProps) => {
 
         {hasCtas && (
           <Reveal as="div" className={CTA_GROUP_CLASS}>
-            {primaryCta && (
-              <Button
-                href={primaryCta.href}
-                variant="primary"
-                size="lg"
-                isExternal={primaryCta.isExternal}
-                openInNewTab={primaryCta.openInNewTab}
-              >
-                {primaryCta.label}
-              </Button>
-            )}
-            {secondaryCta && (
-              <Button
-                href={secondaryCta.href}
-                variant="secondary"
-                size="lg"
-                isExternal={secondaryCta.isExternal}
-                openInNewTab={secondaryCta.openInNewTab}
-              >
-                {secondaryCta.label}
-              </Button>
-            )}
+            {primaryCta && <SharedCtaButton cta={primaryCta} variant="primary" size="lg" />}
+            {secondaryCta && <SharedCtaButton cta={secondaryCta} variant="secondary" size="lg" />}
           </Reveal>
         )}
       </Container>

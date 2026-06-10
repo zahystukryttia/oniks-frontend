@@ -1,10 +1,10 @@
 import Image from 'next/image';
 
-import Button from '@/components/Button/Button';
 import Container from '@/components/Container/Container';
 import Reveal from '@/components/Motion/Reveal';
 import RichText from '@/components/RichText/RichText';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import Video from '@/components/Video/Video';
 import { FADE_IN } from '@/lib/animations/motion.constants';
 import { isStrapiVideo, resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
@@ -47,14 +47,7 @@ const AboutSection = ({ data }: TAboutSectionProps) => {
             <RichText content={body} className={BODY_CLASS} />
             {cta && (
               <div className={CTA_WRAPPER_CLASS}>
-                <Button
-                  href={cta.href}
-                  variant={cta.variant}
-                  isExternal={cta.isExternal}
-                  openInNewTab={cta.openInNewTab}
-                >
-                  {cta.label}
-                </Button>
+                <SharedCtaButton cta={cta} />
               </div>
             )}
           </Reveal>
@@ -81,9 +74,7 @@ const AboutSection = ({ data }: TAboutSectionProps) => {
           </Reveal>
           {cta && (
             <div className={MOBILE_CTA_WRAPPER_CLASS}>
-              <Button href={cta.href} variant={cta.variant} isExternal={cta.isExternal} openInNewTab={cta.openInNewTab}>
-                {cta.label}
-              </Button>
+              <SharedCtaButton cta={cta} />
             </div>
           )}
         </div>

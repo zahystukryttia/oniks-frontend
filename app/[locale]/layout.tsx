@@ -10,6 +10,7 @@ import Footer from '@/components/Footer/Footer';
 import Header from '@/components/Header/Header';
 import TopBanner from '@/components/TopBanner/TopBanner';
 import { eUkraine, eUkraineHead } from '@/fonts/eUkraine.font';
+import { ContactFormDataProvider } from '@/lib/contactForm/ContactFormDataContext';
 import { buildSlugByLocale } from '@/lib/i18n/buildSlugByLocale';
 import { routing } from '@/lib/i18n/routing';
 import { SlugByLocaleProvider } from '@/lib/i18n/SlugByLocaleContext';
@@ -57,7 +58,7 @@ const LocaleLayout = async ({ children, params }: TLocaleLayoutProps) => {
 
   setRequestLocale(locale);
 
-  const headersList = await headers();
+  const [global, headersList] = await Promise.all([getGlobal({ locale }), headers()]);
   const pathname = headersList.get('x-pathname') ?? '/';
   const slugByLocale = await buildSlugByLocale(pathname, locale, routing.locales);
 
@@ -65,16 +66,18 @@ const LocaleLayout = async ({ children, params }: TLocaleLayoutProps) => {
     <html lang={locale} className={`${eUkraine.variable} ${eUkraineHead.variable} h-full antialiased`}>
       <body className="bg-surface-page text-text-primary flex min-h-full flex-col">
         <NextIntlClientProvider>
-          <SlugByLocaleProvider initialValue={slugByLocale}>
-            <TopBanner locale={locale} />
-            {}
-            <div className="relative flex flex-1 flex-col">
-              <Header locale={locale} />
-              {children}
-              <Footer locale={locale} />
-            </div>
-          </SlugByLocaleProvider>
-          <Toaster position="top-right" richColors closeButton />
+          <ContactFormDataProvider value={global.contactForm}>
+            <SlugByLocaleProvider initialValue={slugByLocale}>
+              <TopBanner locale={locale} />
+              {}
+              <div className="relative flex flex-1 flex-col">
+                <Header locale={locale} />
+                {children}
+                <Footer locale={locale} />
+              </div>
+            </SlugByLocaleProvider>
+            <Toaster position="top-right" richColors closeButton />
+          </ContactFormDataProvider>
         </NextIntlClientProvider>
       </body>
     </html>

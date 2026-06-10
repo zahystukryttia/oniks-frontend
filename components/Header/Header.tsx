@@ -1,12 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 
-import Button from '@/components/Button/Button';
 import Container from '@/components/Container/Container';
 import LocaleSwitcher from '@/components/LocaleSwitcher/LocaleSwitcher';
 import Logo from '@/components/Logo/Logo';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import { getGlobal } from '@/lib/strapi/strapi.api';
-
-import { BUTTON_SIZE } from '../Button/Button.constants';
 
 import {
   ACTIONS_CLASS,
@@ -41,18 +39,7 @@ const Header = async ({ locale }: THeaderProps) => {
 
             <div className={ACTIONS_CLASS}>
               <LocaleSwitcher className="hidden xl:inline-flex" />
-              {cta && (
-                <Button
-                  href={cta.href}
-                  size={BUTTON_SIZE.Md}
-                  variant={cta.variant}
-                  isExternal={cta.isExternal}
-                  openInNewTab={cta.openInNewTab}
-                  className={CTA_DESKTOP_CLASS}
-                >
-                  {cta.label}
-                </Button>
-              )}
+              {cta && <SharedCtaButton cta={cta} size="md" className={CTA_DESKTOP_CLASS} />}
               <HeaderMobileMenu
                 className={MOBILE_TRIGGER_VISIBILITY}
                 items={navItems}

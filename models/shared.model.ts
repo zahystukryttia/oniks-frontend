@@ -13,15 +13,18 @@ type TStrapiLink = {
   openInNewTab: boolean;
 };
 
+type TSharedButtonAction = 'contact_modal';
+
 type TSharedButton = {
   id: number;
   documentId: string;
   name: string;
   label: string;
-  href: string;
+  href: TNullable<string>;
   variant: TStrapiLinkVariant;
   isExternal: boolean;
   openInNewTab: boolean;
+  action: TNullable<TSharedButtonAction>;
 };
 
 type TStrapiGeoPoint = {
@@ -89,6 +92,7 @@ export type {
   TStrapiLink,
   TStrapiLinkVariant,
   TSharedButton,
+  TSharedButtonAction,
   TStrapiGeoPoint,
   TStrapiSpec,
   TStrapiShortSpec,

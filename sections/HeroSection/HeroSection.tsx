@@ -1,11 +1,11 @@
 import Image from 'next/image';
 
-import Button from '@/components/Button/Button';
 import { BUTTON_ON_DARK_PRIMARY_CLASS, BUTTON_ON_DARK_SECONDARY_CLASS } from '@/components/Button/Button.styles';
 import Container from '@/components/Container/Container';
 import ChevronLeftIcon from '@/components/icons/ChevronLeftIcon';
 import Reveal from '@/components/Motion/Reveal';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import StatsList from '@/components/StatsList/StatsList';
 import Video from '@/components/Video/Video';
 import { FADE_IN, FADE_IN_UP_SUBTLE } from '@/lib/animations/motion.constants';
@@ -126,28 +126,10 @@ const HeroSection = ({ data }: THeroSectionProps) => {
             {hasCtas && (
               <div className={CTA_GROUP_CLASS}>
                 {primaryCta && (
-                  <Button
-                    href={primaryCta.href}
-                    variant="primary"
-                    size="lg"
-                    isExternal={primaryCta.isExternal}
-                    openInNewTab={primaryCta.openInNewTab}
-                    className={primaryCtaClassName}
-                  >
-                    {primaryCta.label}
-                  </Button>
+                  <SharedCtaButton cta={primaryCta} variant="primary" size="lg" className={primaryCtaClassName} />
                 )}
                 {secondaryCta && (
-                  <Button
-                    href={secondaryCta.href}
-                    variant="secondary"
-                    size="lg"
-                    isExternal={secondaryCta.isExternal}
-                    openInNewTab={secondaryCta.openInNewTab}
-                    className={secondaryCtaClassName}
-                  >
-                    {secondaryCta.label}
-                  </Button>
+                  <SharedCtaButton cta={secondaryCta} variant="secondary" size="lg" className={secondaryCtaClassName} />
                 )}
               </div>
             )}
@@ -178,28 +160,10 @@ const HeroSection = ({ data }: THeroSectionProps) => {
         {hasCtas && (
           <div className={MOBILE_CTA_CLASS}>
             {primaryCta && (
-              <Button
-                href={primaryCta.href}
-                variant="primary"
-                size="lg"
-                isExternal={primaryCta.isExternal}
-                openInNewTab={primaryCta.openInNewTab}
-                className={primaryCtaClassName}
-              >
-                {primaryCta.label}
-              </Button>
+              <SharedCtaButton cta={primaryCta} variant="primary" size="lg" className={primaryCtaClassName} />
             )}
             {secondaryCta && (
-              <Button
-                href={secondaryCta.href}
-                variant="secondary"
-                size="lg"
-                isExternal={secondaryCta.isExternal}
-                openInNewTab={secondaryCta.openInNewTab}
-                className={secondaryCtaClassName}
-              >
-                {secondaryCta.label}
-              </Button>
+              <SharedCtaButton cta={secondaryCta} variant="secondary" size="lg" className={secondaryCtaClassName} />
             )}
           </div>
         )}

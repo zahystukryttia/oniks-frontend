@@ -201,10 +201,6 @@ type TStrapiContactCard = {
 type TStrapiContactSectionBlock = {
   __component: 'sections.contact-section';
   id: number;
-  title: TNullable<string>;
-  description: TNullable<string>;
-  submitLabel: TNullable<string>;
-  successMessage: TNullable<string>;
   phonesLabel: TNullable<string>;
   emailLabel: TNullable<string>;
   facilitiesLabel: TNullable<string>;

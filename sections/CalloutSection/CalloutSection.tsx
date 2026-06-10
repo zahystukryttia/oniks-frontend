@@ -1,10 +1,10 @@
 import Image from 'next/image';
 
-import Button from '@/components/Button/Button';
 import { BUTTON_ON_DARK_PRIMARY_CLASS, BUTTON_ON_DARK_SECONDARY_CLASS } from '@/components/Button/Button.styles';
 import Container from '@/components/Container/Container';
 import Reveal from '@/components/Motion/Reveal';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import { resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 import { cn } from '@/utils/cn.util';
 
@@ -51,28 +51,20 @@ const CalloutSection = ({ data }: TCalloutSectionProps) => {
           {hasCtas && (
             <div className={CTA_GROUP_CLASS}>
               {primaryCta && (
-                <Button
-                  href={primaryCta.href}
+                <SharedCtaButton
+                  cta={primaryCta}
                   variant="primary"
                   size="lg"
-                  isExternal={primaryCta.isExternal}
-                  openInNewTab={primaryCta.openInNewTab}
                   className={isOnDarkSurface ? BUTTON_ON_DARK_PRIMARY_CLASS : undefined}
-                >
-                  {primaryCta.label}
-                </Button>
+                />
               )}
               {secondaryCta && (
-                <Button
-                  href={secondaryCta.href}
+                <SharedCtaButton
+                  cta={secondaryCta}
                   variant="secondary"
                   size="lg"
-                  isExternal={secondaryCta.isExternal}
-                  openInNewTab={secondaryCta.openInNewTab}
                   className={isOnDarkSurface ? BUTTON_ON_DARK_SECONDARY_CLASS : undefined}
-                >
-                  {secondaryCta.label}
-                </Button>
+                />
               )}
             </div>
           )}

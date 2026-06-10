@@ -5,8 +5,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import Button from '@/components/Button/Button';
 import LocaleSwitcher from '@/components/LocaleSwitcher/LocaleSwitcher';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/utils/cn.util';
 
@@ -127,14 +127,7 @@ const HeaderMobileMenu = ({ className, contacts, cta, items, menuLabel }: THeade
                 <div className="mt-auto">
                   {cta && (
                     <div className={CTA_WRAPPER_CLASS}>
-                      <Button
-                        href={cta.href}
-                        variant={cta.variant}
-                        isExternal={cta.isExternal}
-                        openInNewTab={cta.openInNewTab}
-                      >
-                        {cta.label}
-                      </Button>
+                      <SharedCtaButton cta={cta} />
                     </div>
                   )}
 

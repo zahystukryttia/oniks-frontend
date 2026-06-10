@@ -7,6 +7,7 @@ type TContactSectionProps = {
 type TContactFormProps = {
   submitLabel: string;
   successMessage: string;
+  onSuccess?: () => void;
 };
 
 export type { TContactSectionProps, TContactFormProps };

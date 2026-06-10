@@ -44,7 +44,7 @@ const buildSchema = (required: string, minPeople: string, phoneFormat: string) =
 
 type TFormValues = z.infer<ReturnType<typeof buildSchema>>;
 
-const ContactForm = ({ submitLabel, successMessage }: TContactFormProps) => {
+const ContactForm = ({ submitLabel, successMessage, onSuccess }: TContactFormProps) => {
   const locale = useLocale();
   const t = useTranslations('form');
 
@@ -73,6 +73,7 @@ const ContactForm = ({ submitLabel, successMessage }: TContactFormProps) => {
     if (values.website) {
       reset();
       toast.success(successMessage || t('success'));
+      onSuccess?.();
       return;
     }
 
@@ -99,6 +100,7 @@ const ContactForm = ({ submitLabel, successMessage }: TContactFormProps) => {
 
       reset();
       toast.success(successMessage || t('success'));
+      onSuccess?.();
     } catch {
       toast.error(t('errorGeneral'));
     }

@@ -2,14 +2,13 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Fragment } from 'react';
 
-import Button from '@/components/Button/Button';
-import { BUTTON_SIZE, BUTTON_VARIANT } from '@/components/Button/Button.constants';
 import { BUTTON_ON_DARK_PRIMARY_CLASS, BUTTON_ON_DARK_SECONDARY_CLASS } from '@/components/Button/Button.styles';
 import Container from '@/components/Container/Container';
 import EmailIcon from '@/components/icons/EmailIcon';
 import PhoneIcon from '@/components/icons/PhoneIcon';
 import Reveal from '@/components/Motion/Reveal';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
+import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import { resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 import type { TStrapiContacts } from '@/models/shared.model';
 import { cn } from '@/utils/cn.util';
@@ -89,28 +88,20 @@ const CtaBannerSection = async ({ data }: TCtaBannerSectionProps) => {
             {hasCtas && (
               <div className={CTA_GROUP_CLASS}>
                 {primaryCta && (
-                  <Button
-                    href={primaryCta.href}
-                    size={BUTTON_SIZE.Lg}
-                    variant={primaryCta.variant ?? BUTTON_VARIANT.Primary}
-                    isExternal={primaryCta.isExternal}
-                    openInNewTab={primaryCta.openInNewTab}
+                  <SharedCtaButton
+                    cta={primaryCta}
+                    variant="primary"
+                    size="lg"
                     className={cn(CTA_BUTTON_LAYOUT_CLASS, isOnDarkSurface && BUTTON_ON_DARK_PRIMARY_CLASS)}
-                  >
-                    {primaryCta.label}
-                  </Button>
+                  />
                 )}
                 {secondaryCta && (
-                  <Button
-                    href={secondaryCta.href}
-                    size={BUTTON_SIZE.Lg}
-                    variant={secondaryCta.variant ?? BUTTON_VARIANT.Secondary}
-                    isExternal={secondaryCta.isExternal}
-                    openInNewTab={secondaryCta.openInNewTab}
+                  <SharedCtaButton
+                    cta={secondaryCta}
+                    variant="secondary"
+                    size="lg"
                     className={cn(CTA_BUTTON_LAYOUT_CLASS, isOnDarkSurface && BUTTON_ON_DARK_SECONDARY_CLASS)}
-                  >
-                    {secondaryCta.label}
-                  </Button>
+                  />
                 )}
               </div>
             )}

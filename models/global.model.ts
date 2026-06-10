@@ -58,6 +58,15 @@ type TStrapiFooter = {
   socialsColumnTitle: TNullable<string>;
 };
 
+/** Shared contact form copy stored in Global — used by ContactModal and ContactSection. */
+type TStrapiContactFormData = {
+  id: number;
+  title: TNullable<string>;
+  description: TNullable<string>;
+  submitLabel: TNullable<string>;
+  successMessage: TNullable<string>;
+};
+
 type TGlobal = {
   id: number;
   documentId: string;
@@ -72,6 +81,8 @@ type TGlobal = {
   contacts: TNullable<TStrapiContacts>;
   socials: TStrapiSocialLink[];
   shelterListingSlug: TNullable<string>;
+  /** Shared copy for the contact form modal and the Contacts page section. */
+  contactForm: TNullable<TStrapiContactFormData>;
   locale: string;
   createdAt: string;
   updatedAt: string;
@@ -80,6 +91,7 @@ type TGlobal = {
 
 export type {
   TGlobal,
+  TStrapiContactFormData,
   TStrapiTopBanner,
   TStrapiHeader,
   TStrapiFooter,

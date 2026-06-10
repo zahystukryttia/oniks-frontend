@@ -148,6 +148,7 @@ const globalPopulate = {
   },
   contacts: { populate: '*' },
   socials: { populate: { icon: true } },
+  contactForm: true,
 } as const;
 
 const shelterTypeListPopulate = {
