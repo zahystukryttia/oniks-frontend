@@ -84,7 +84,7 @@ const ShelterTypeListCard = ({
 
         {buttonLabel && (
           <div className={BUTTON_WRAPPER_CLASS}>
-            <Button href={shelterHref} variant="secondary" className={BUTTON_CLASS}>
+            <Button href={shelterHref} variant="primary" className={BUTTON_CLASS}>
               {buttonLabel}
               <ArrowIcon direction="right" />
             </Button>

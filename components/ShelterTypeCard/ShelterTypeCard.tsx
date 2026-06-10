@@ -64,7 +64,7 @@ const ShelterTypeCard = ({ item, shelterHref, buttonLabel }: TShelterTypeCardPro
         </ul>
       )}
       {buttonLabel && (
-        <Button href={shelterHref} variant="secondary" className={BUTTON_CLASS}>
+        <Button href={shelterHref} variant="primary" className={BUTTON_CLASS}>
           {buttonLabel}
           <ArrowIcon direction="right" />
         </Button>
