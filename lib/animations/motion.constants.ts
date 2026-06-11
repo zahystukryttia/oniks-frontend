@@ -8,7 +8,7 @@ const DURATION_SLOW = 1.4;
 
 const DURATION_COUNTER = 2.2;
 
-const VIEWPORT_DEFAULTS = { once: true, amount: 0.35 } as const;
+const VIEWPORT_DEFAULTS = { once: true, amount: 0.1 } as const;
 
 const FADE_IN_UP: Variants = {
   hidden: { opacity: 0, y: 24 },

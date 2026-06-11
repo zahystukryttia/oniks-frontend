@@ -11,7 +11,7 @@ const HERO_BACKGROUND_OVERLAY_CLASS = 'absolute inset-0 -z-10';
 
 const CONTENT_GRID_CLASS = 'md:mt-14 2xl:mt-20 grid grid-cols-1 gap-6 md:gap-10';
 
-const CONTENT_GRID_WITH_MEDIA_CLASS = 'lg:grid-cols-[1fr_670px] lg:gap-[70px] lg:items-center';
+const CONTENT_GRID_WITH_MEDIA_CLASS = 'xl:grid-cols-[1fr_670px] xl:gap-[70px] xl:items-center';
 
 const TEXT_COLUMN_CLASS = 'flex flex-col gap-6';
 
@@ -32,19 +32,19 @@ const CTA_GROUP_CLASS = 'hidden xl:flex mt-2 flex-wrap gap-6 justify-start';
 
 const MOBILE_CTA_CLASS = 'mt-6 flex flex-row flex-wrap justify-center gap-4 md:mt-10 md:gap-6 xl:hidden';
 
-const IMAGE_CLASS = 'h-auto w-full object-cover';
+const IMAGE_CLASS = 'h-full w-full object-cover';
 
 const STATS_LAYOUT_CLASS =
   'mt-8 md:mt-10 lg:mt-[60px] grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 md:gap-8 lg:flex lg:justify-between';
 
-const MEDIA_COLUMN_CLASS = 'w-full overflow-hidden rounded-md';
+const MEDIA_COLUMN_CLASS = 'aspect-[4/3] w-full overflow-hidden rounded-md';
 
-const BREADCRUMB_DESKTOP_REVEAL_CLASS = 'absolute mb-6 hidden lg:block';
+const BREADCRUMB_DESKTOP_REVEAL_CLASS = 'absolute mb-6 hidden xl:block';
 
 const BREADCRUMB_LINK_BASE_CLASS = 'flex items-center gap-2.5 text-[14px] leading-5 font-extralight tracking-wide';
 
 const BREADCRUMB_LINK_MOBILE_BASE_CLASS =
-  'flex items-center gap-2.5 text-[14px] leading-5 font-extralight tracking-wide lg:hidden';
+  'flex items-center gap-2.5 text-[14px] leading-5 font-extralight tracking-wide xl:hidden';
 
 const BREADCRUMB_LINK_DARK_CLASS = 'text-text-inverse/60 hover:text-text-inverse';
 
