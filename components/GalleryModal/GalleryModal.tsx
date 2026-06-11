@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import ArrowIcon from '@/components/ArrowIcon/ArrowIcon';
 import CloseIcon from '@/components/icons/CloseIcon';
 import PlayIcon from '@/components/icons/PlayIcon';
+import YoutubeEmbed from '@/components/YoutubeEmbed/YoutubeEmbed';
 import { isStrapiVideo, resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 import { getYouTubeEmbedUrl, getYouTubeThumbnail, isYouTubeUrl } from '@/lib/youtube.util';
 import type { TGalleryItem } from '@/models/galleryItem.model';
@@ -160,29 +161,6 @@ const GalleryModal = ({
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
-  );
-};
-
-const YoutubeEmbed = ({ src }: { src: string }) => {
-  const [loaded, setLoaded] = useState(false);
-
-  return (
-    <div className="relative h-full w-full bg-black">
-      {!loaded && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-white" />
-        </div>
-      )}
-      <iframe
-        key={src}
-        src={src}
-        className={MEDIA_ITEM_IFRAME_CLASS}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        title="YouTube video"
-        onLoad={() => setLoaded(true)}
-      />
-    </div>
   );
 };
 

@@ -59,9 +59,10 @@ type TStrapiAboutBlock = {
   __component: 'sections.about';
   id: number;
   title: string;
-  body: TNullable<unknown>; // Rich Text (Blocks JSON or markdown string depending on field type)
+  body: TNullable<unknown>;
   media: TNullable<TStrapiMedia>;
   mediaPoster: TNullable<TStrapiMedia>;
+  videoUrl: TNullable<string>;
   mediaPosition: TStrapiAboutMediaPosition;
   contentSurface: TStrapiAboutContentSurface;
   cta: TNullable<TSharedButton>;

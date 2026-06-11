@@ -6,8 +6,10 @@ import RichText from '@/components/RichText/RichText';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
 import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import Video from '@/components/Video/Video';
+import YoutubeVideo from '@/components/YoutubeVideo/YoutubeVideo';
 import { FADE_IN } from '@/lib/animations/motion.constants';
 import { isStrapiVideo, resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
+import { isYouTubeUrl } from '@/lib/youtube.util';
 import { cn } from '@/utils/cn.util';
 
 import { DEFAULT_VIDEO_ARIA_LABEL } from './AboutSection.constants';
@@ -26,8 +28,9 @@ import {
 import type { TAboutSectionProps } from './AboutSection.types';
 
 const AboutSection = ({ data }: TAboutSectionProps) => {
-  const { body, contentSurface, cta, media, mediaPoster, mediaPosition, options, title } = data;
+  const { body, contentSurface, cta, media, mediaPoster, videoUrl, mediaPosition, options, title } = data;
 
+  const isYoutube = videoUrl !== null && videoUrl !== undefined && isYouTubeUrl(videoUrl);
   const mediaIsVideo = media !== null && isStrapiVideo(media);
   const mediaUrl = media ? resolveStrapiMediaUrl(media.url) : null;
   const posterUrl = mediaPoster ? (resolveStrapiMediaUrl(mediaPoster.url) ?? undefined) : undefined;
@@ -52,9 +55,9 @@ const AboutSection = ({ data }: TAboutSectionProps) => {
             )}
           </Reveal>
 
-          {}
           <Reveal as="div" className={MEDIA_COLUMN_CLASS} variants={FADE_IN}>
-            {mediaIsVideo && mediaUrl && (
+            {isYoutube && videoUrl && <YoutubeVideo videoUrl={videoUrl} posterUrl={posterUrl} />}
+            {!isYoutube && mediaIsVideo && mediaUrl && (
               <Video
                 src={mediaUrl}
                 posterUrl={posterUrl}
@@ -62,7 +65,7 @@ const AboutSection = ({ data }: TAboutSectionProps) => {
                 className="h-full w-full"
               />
             )}
-            {!mediaIsVideo && media && mediaUrl && (
+            {!isYoutube && !mediaIsVideo && media && mediaUrl && (
               <Image
                 src={mediaUrl}
                 alt={media.alternativeText ?? ''}
