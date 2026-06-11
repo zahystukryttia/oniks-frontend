@@ -1,4 +1,7 @@
 {
+  "videoPlayer": {
+    "clickForSound": "Натисніть для звуку"
+  },
   "common": {
     "languageName": "Українська",
     "languageShort": "UA",

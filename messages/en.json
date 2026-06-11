@@ -1,4 +1,7 @@
 {
+  "videoPlayer": {
+    "clickForSound": "Click for sound"
+  },
   "common": {
     "languageName": "English",
     "languageShort": "EN",
