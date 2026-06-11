@@ -48,7 +48,6 @@ const ContactSection = async ({ data }: TContactSectionProps) => {
     <SectionWrapper options={options}>
       <Container>
         <div className={ROOT_CLASS}>
-          {}
           <Reveal className={INFO_COLUMN_CLASS} amount={0}>
             {contacts && (
               <ContactsBlock
@@ -64,7 +63,6 @@ const ContactSection = async ({ data }: TContactSectionProps) => {
             {socials.length > 0 && <SocialsBlock socials={socials} label={socialsLabel ?? "Зв'яжіться з нами"} />}
           </Reveal>
 
-          {}
           <Reveal className={FORM_COLUMN_CLASS} amount={0}>
             {(contactForm?.title || contactForm?.description) && (
               <header className={FORM_HEADER_CLASS}>

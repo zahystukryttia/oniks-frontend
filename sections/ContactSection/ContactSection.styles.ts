@@ -13,7 +13,7 @@ export const LEGAL_CARD_TITLE_CLASS = 'font-sans font-bold text-[20px] leading-[
 export const LEGAL_CARD_META_CLASS = 'font-sans font-normal text-[14px] leading-[1.6] text-[#4f4d4c]';
 export const LEGAL_CARD_BODY_CLASS = 'font-sans font-extralight text-[14px] leading-[1.6] text-[#4f4d4c]';
 export const INFO_LIST_CLASS = 'flex flex-col gap-4';
-export const SOCIALS_ROW_CLASS = 'flex flex-wrap gap-6';
+export const SOCIALS_ROW_CLASS = 'flex flex-wrap gap-6 items-center';
 export const SOCIAL_LINK_CLASS = 'transition-opacity hover:opacity-70 focus-visible:outline-accent-lemon';
 
 export const FORM_COLUMN_CLASS =
