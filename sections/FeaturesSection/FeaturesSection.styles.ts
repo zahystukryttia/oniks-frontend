@@ -5,7 +5,7 @@ const TITLE_CLASS = 'heading-h2 text-text-primary';
 const SUBTITLE_CLASS = 'text-text-secondary text-body-lg w-full md:max-w-[650px]';
 
 const GRID_CLASS =
-  'grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-12 md:gap-y-[54px] lg:grid-cols-3 lg:gap-x-12 lg:gap-y-[54px]';
+  'grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-12 md:gap-y-[54px] xl:grid-cols-3 xl:gap-x-12 xl:gap-y-[54px]';
 
 const GRID_CLASS_FOUR_UP = 'grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-4';
 
