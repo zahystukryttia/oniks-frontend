@@ -163,18 +163,33 @@ const GalleryModal = ({
   );
 };
 
-const ModalMediaItem = ({ item }: { item: TGalleryItem }) => {
-  if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
-    const embedUrl = getYouTubeEmbedUrl(item.videoUrl);
-    return (
+const YoutubeEmbed = ({ src }: { src: string }) => {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div className="relative h-full w-full bg-black">
+      {!loaded && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-white" />
+        </div>
+      )}
       <iframe
-        src={embedUrl ?? ''}
+        key={src}
+        src={src}
         className={MEDIA_ITEM_IFRAME_CLASS}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
         title="YouTube video"
+        onLoad={() => setLoaded(true)}
       />
-    );
+    </div>
+  );
+};
+
+const ModalMediaItem = ({ item }: { item: TGalleryItem }) => {
+  if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
+    const embedUrl = getYouTubeEmbedUrl(item.videoUrl);
+    return <YoutubeEmbed src={embedUrl ?? ''} />;
   }
 
   const file = item.file;
