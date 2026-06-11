@@ -73,6 +73,16 @@ const GalleryModal = ({
   const activeItem = items[activeIndex];
   const hasMeta = title || (tags && tags.length > 0);
 
+  const prevIndex = (activeIndex - 1 + items.length) % items.length;
+  const nextIndex = (activeIndex + 1) % items.length;
+  const adjacentImageUrls =
+    items.length > 1
+      ? ([...new Set([items[prevIndex], items[nextIndex]])]
+          .filter((item) => item?.file && !isStrapiVideo(item.file) && !item.videoUrl)
+          .map((item) => resolveStrapiMediaUrl(item.file!.url))
+          .filter(Boolean) as string[])
+      : [];
+
   return (
     <Dialog.Root open={isControlled ? isOpen : undefined} onOpenChange={handleOpenChange}>
       {!isControlled && children && <Dialog.Trigger asChild>{children}</Dialog.Trigger>}
@@ -108,7 +118,21 @@ const GalleryModal = ({
               </div>
             )}
 
-            <div className={MEDIA_WRAPPER_CLASS}>{activeItem && <ModalMediaItem item={activeItem} />}</div>
+            <div className={MEDIA_WRAPPER_CLASS}>
+              {activeItem && <ModalMediaItem item={activeItem} />}
+              {adjacentImageUrls.map((url) => (
+                <Image
+                  key={url}
+                  src={url}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 900px, 100vw"
+                  priority
+                  aria-hidden
+                  className="invisible"
+                />
+              ))}
+            </div>
 
             {items.length > 1 && (
               <div className={THUMBNAIL_STRIP_CLASS}>
