@@ -255,6 +255,9 @@ const shelterTypeDetailPopulate = {
       'sections.shelter-comparison': {
         populate: { options: true },
       },
+      'sections.shelter-nav': {
+        populate: { options: true },
+      },
     },
   },
 } as const;

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import ShelterTypeNav from '@/components/ShelterTypeNav/ShelterTypeNav';
 import type { TPageBlock } from '@/models/section.model';
 
 import AboutSection from './AboutSection/AboutSection';
@@ -70,6 +71,9 @@ const renderBlock = (block: TPageBlock): ReactNode => {
 
     case 'sections.contact-section':
       return <ContactSection key={key} data={block} />;
+
+    case 'sections.shelter-nav':
+      return <ShelterTypeNav key={key} backLabel={block.backLabel ?? undefined} options={block.options} />;
 
     default: {
       const _exhaustive: never = block;

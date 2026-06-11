@@ -210,6 +210,13 @@ type TStrapiContactSectionBlock = {
   options: TNullable<TStrapiBlockOptions>;
 };
 
+type TStrapiShelterNavBlock = {
+  __component: 'sections.shelter-nav';
+  id: number;
+  backLabel: TNullable<string>;
+  options: TNullable<TStrapiBlockOptions>;
+};
+
 type TStrapiCalloutBlock = {
   __component: 'sections.callout';
   id: number;
@@ -277,7 +284,8 @@ type TPageBlock =
   | TStrapiCalloutBlock
   | TStrapiCtaBannerBlock
   | TStrapiShelterComparisonBlock
-  | TStrapiContactSectionBlock;
+  | TStrapiContactSectionBlock
+  | TStrapiShelterNavBlock;
 
 export type {
   TStrapiBlockOptions,
@@ -314,5 +322,6 @@ export type {
   TStrapiRichTextBlock,
   TStrapiSplitTextBlock,
   TStrapiVideoBlock,
+  TStrapiShelterNavBlock,
   TPageBlock,
 };
