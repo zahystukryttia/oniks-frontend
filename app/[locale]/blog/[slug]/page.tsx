@@ -69,7 +69,7 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
   return (
     <main className="flex flex-1 flex-col py-8 lg:py-12">
       <Container>
-        <div className="mx-auto flex max-w-[680px] flex-col gap-8">
+        <div className="mx-auto flex max-w-170 flex-col gap-8">
           <Link
             href="/blog"
             className="text-text-secondary hover:text-text-primary inline-flex items-center gap-2 text-sm transition-colors"
@@ -100,7 +100,7 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
           </div>
 
           {coverUrl && (
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl">
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
               <Image
                 src={coverUrl}
                 alt={coverImage?.alternativeText ?? title}

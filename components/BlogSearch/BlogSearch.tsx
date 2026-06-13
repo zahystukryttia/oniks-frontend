@@ -1,24 +1,30 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useCallback } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
-import { useRouter, usePathname } from '@/lib/i18n/navigation';
+import { usePathname, useRouter } from '@/lib/i18n/navigation';
 
-type TBlogSearchProps = {
-  defaultValue?: string;
-};
+import {
+  CLEAR_BUTTON_CLASS,
+  FORM_CLASS,
+  INPUT_BASE_CLASS,
+  INPUT_WRAPPER_CLASS,
+  SUBMIT_BUTTON_CLASS,
+} from './BlogSearch.styles';
+import type { TBlogSearchProps } from './BlogSearch.types';
 
 const BlogSearch = ({ defaultValue }: TBlogSearchProps) => {
   const t = useTranslations('blog.search');
   const router = useRouter();
   const pathname = usePathname();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [hasValue, setHasValue] = useState(!!defaultValue);
 
   const handleSubmit = useCallback(
     (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-      const form = e.currentTarget;
-      const q = (form.elements.namedItem('q') as HTMLInputElement).value.trim();
+      const q = inputRef.current?.value.trim() ?? '';
       const params = new URLSearchParams();
       if (q) params.set('q', q);
       router.push(`${pathname}${params.toString() ? `?${params.toString()}` : ''}`);
@@ -26,27 +32,36 @@ const BlogSearch = ({ defaultValue }: TBlogSearchProps) => {
     [router, pathname]
   );
 
+  const handleClear = useCallback(() => {
+    if (inputRef.current) {
+      inputRef.current.value = '';
+      inputRef.current.focus();
+    }
+    setHasValue(false);
+    router.push(pathname);
+  }, [router, pathname]);
+
   return (
-    <form onSubmit={handleSubmit} className="flex gap-[10px]">
-      <input
-        name="q"
-        type="search"
-        defaultValue={defaultValue}
-        placeholder={t('placeholder')}
-        className={[
-          'h-[52px] flex-1 rounded-full border border-neutral-200 bg-[#ffffff]',
-          'text-text-primary placeholder:text-text-secondary px-6 text-[15px]',
-          'focus:border-accent-lemon transition-colors outline-none',
-        ].join(' ')}
-      />
-      <button
-        type="submit"
-        className={[
-          'bg-accent-lemon text-text-primary h-[52px] min-w-[140px] rounded-full px-10 font-medium',
-          'hover:bg-accent-lemon-hover active:bg-accent-lemon-pressed transition-colors',
-          'focus-visible:ring-accent-lemon focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-        ].join(' ')}
-      >
+    <form onSubmit={handleSubmit} className={FORM_CLASS}>
+      <div className={INPUT_WRAPPER_CLASS}>
+        <input
+          ref={inputRef}
+          name="q"
+          type="text"
+          defaultValue={defaultValue}
+          placeholder={t('placeholder')}
+          onChange={(e) => setHasValue(e.target.value.length > 0)}
+          className={`${INPUT_BASE_CLASS} ${hasValue ? 'pr-12' : 'pr-6'}`}
+        />
+        {hasValue && (
+          <button type="button" onClick={handleClear} aria-label="Clear search" className={CLEAR_BUTTON_CLASS}>
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
+      </div>
+      <button type="submit" className={SUBMIT_BUTTON_CLASS}>
         {t('button')}
       </button>
     </form>

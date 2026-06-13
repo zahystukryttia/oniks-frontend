@@ -46,14 +46,15 @@ const BlogPage = async ({ params, searchParams }: TBlogPageProps) => {
     getArticles({ locale, search: q, tags: activeTags, page: currentPage, pageSize: PAGE_SIZE }),
   ]);
 
-  const { data: articles, meta } = articlesResponse;
+  const articles = articlesResponse?.data ?? [];
+  const pageCount = articlesResponse?.meta.pagination.pageCount ?? 1;
   const hasActiveFilter = !!q || activeTags.length > 0;
 
   return (
     <main className="flex flex-1 flex-col">
       {blogPage?.blocks.map((block) => renderBlock(block))}
 
-      <section className="bg-surface-muted py-12 lg:py-20">
+      <section id="blog-articles" className="bg-surface-muted py-12 lg:py-20">
         <Container size="wide">
           <div className="flex flex-col gap-[30px]">
             <div className="flex flex-col gap-6">
@@ -61,23 +62,23 @@ const BlogPage = async ({ params, searchParams }: TBlogPageProps) => {
               <BlogFilters tags={tags} activeTags={activeTags} />
             </div>
 
-            <div className="flex min-h-[480px] flex-col justify-start gap-10">
+            <div className="flex min-h-120 flex-col justify-start gap-10">
               {articles.length === 0 ? (
                 <Suspense>
                   <BlogEmpty locale={locale} hasActiveFilter={hasActiveFilter} />
                 </Suspense>
               ) : (
                 <>
-                  <div className="grid grid-cols-1 gap-x-[35px] gap-y-[40px] sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-x-8.75 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                     {articles.map((article) => (
                       <ArticleCard key={article.id} article={article} locale={locale} />
                     ))}
                   </div>
 
-                  {meta.pagination.pageCount > 1 && (
-                    <div className="mt-[40px]">
+                  {pageCount > 1 && (
+                    <div className="mt-10">
                       <Suspense>
-                        <Pagination currentPage={currentPage} pageCount={meta.pagination.pageCount} />
+                        <Pagination currentPage={currentPage} pageCount={pageCount} />
                       </Suspense>
                     </div>
                   )}

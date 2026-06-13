@@ -1,3 +1,4 @@
+import type { TRichTextContent } from '@/components/RichText/RichText.types';
 import type { TNullable } from '@/types/utility.type';
 
 import type { TStrapiMedia } from './media.model';
@@ -19,7 +20,7 @@ type TArticle = {
   coverImage: TNullable<TStrapiMedia>;
   author: TNullable<string>;
   readingTime: TNullable<number>;
-  body: unknown;
+  body: TNullable<TRichTextContent>;
   tags: TTag[];
   seo: TNullable<TStrapiSeo>;
   publishedAt: string;

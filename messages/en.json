@@ -33,6 +33,12 @@
       "readingTime": "{minutes} min read"
     }
   },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "It may have been moved or deleted. Check the URL or go back to the homepage.",
+    "backHome": "Back to homepage"
+  },
   "form": {
     "requiredHint": "Fields marked with * are required",
     "fields": {

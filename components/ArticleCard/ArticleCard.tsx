@@ -3,16 +3,16 @@ import { getTranslations } from 'next-intl/server';
 
 import ArrowIcon from '@/components/ArrowIcon/ArrowIcon';
 import Badge from '@/components/Badge/Badge';
-import { Link } from '@/lib/i18n/navigation';
+import Button from '@/components/Button/Button';
+import ArticlePlaceholderIcon from '@/components/icons/ArticlePlaceholderIcon';
 import { resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 
 import {
+  BUTTON_CLASS,
   CARD_CLASS,
   CONTENT_CLASS,
   EXCERPT_CLASS,
-  FOOTER_CLASS,
   IMAGE_WRAPPER_CLASS,
-  READ_MORE_CLASS,
   TAGS_CLASS,
   TITLE_CLASS,
 } from './ArticleCard.styles';
@@ -26,16 +26,20 @@ const ArticleCard = async ({ article, locale }: TArticleCardProps) => {
   const href = `/blog/${slug}`;
 
   return (
-    <Link href={href} className={CARD_CLASS}>
+    <article className={CARD_CLASS}>
       <div className={IMAGE_WRAPPER_CLASS}>
-        {coverUrl && (
+        {coverUrl ? (
           <Image
             src={coverUrl}
             alt={coverImage?.alternativeText ?? title}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover"
           />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-neutral-300">
+            <ArticlePlaceholderIcon />
+          </div>
         )}
       </div>
 
@@ -52,14 +56,12 @@ const ArticleCard = async ({ article, locale }: TArticleCardProps) => {
 
         {excerpt && <p className={EXCERPT_CLASS}>{excerpt}</p>}
 
-        <div className={FOOTER_CLASS}>
-          <span className={READ_MORE_CLASS}>
-            {t('readMore')}
-            <ArrowIcon direction="right" />
-          </span>
-        </div>
+        <Button href={href} variant="primary" className={BUTTON_CLASS}>
+          {t('readMore')}
+          <ArrowIcon direction="right" />
+        </Button>
       </div>
-    </Link>
+    </article>
   );
 };
 

@@ -1,3 +1,4 @@
+import type { TRichTextContent } from '@/components/RichText/RichText.types';
 import type { TNullable } from '@/types/utility.type';
 
 import type { TGalleryItem } from './galleryItem.model';
@@ -59,7 +60,7 @@ type TStrapiAboutBlock = {
   __component: 'sections.about';
   id: number;
   title: string;
-  body: TNullable<unknown>;
+  body: TNullable<TRichTextContent>;
   media: TNullable<TStrapiMedia>;
   mediaPoster: TNullable<TStrapiMedia>;
   videoUrl: TNullable<string>;
@@ -73,7 +74,7 @@ type TStrapiShelterTypesBlock<TItem = TShelterTypeCard> = {
   __component: 'sections.shelter-types';
   id: number;
   title: string;
-  body: TNullable<unknown>;
+  body: TNullable<TRichTextContent>;
   layout: TStrapiShelterTypesLayout;
   featuredLabel: TNullable<string>;
   items: TItem[];
@@ -251,7 +252,7 @@ type TStrapiRichTextBlock = {
   __component: 'sections.rich-text';
   id: number;
   title: TNullable<string>;
-  body: unknown;
+  body: TRichTextContent;
   options: TNullable<TStrapiBlockOptions>;
 };
 
@@ -259,7 +260,7 @@ type TStrapiProseBlock = {
   __component: 'sections.prose';
   id: number;
   title: TNullable<string>;
-  body: unknown;
+  body: TRichTextContent;
   options: TNullable<TStrapiBlockOptions>;
 };
 
@@ -267,7 +268,7 @@ type TStrapiSplitTextBlock = {
   __component: 'sections.split-text';
   id: number;
   title: TNullable<string>;
-  body: TNullable<unknown>;
+  body: TNullable<TRichTextContent>;
   options: TNullable<TStrapiBlockOptions>;
 };
 

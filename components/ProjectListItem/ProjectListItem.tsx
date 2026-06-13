@@ -87,7 +87,7 @@ const ProjectListItem = ({ item, isReversed = false }: TProjectListItemProps) =>
           ))}
         </div>
       )}
-      {summary !== null && <RichText content={summary} className={SUMMARY_CLASS} />}
+      {summary != null && <RichText content={summary} className={SUMMARY_CLASS} />}
     </div>
   );
 

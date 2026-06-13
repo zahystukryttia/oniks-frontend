@@ -47,7 +47,7 @@ const AboutSection = ({ data }: TAboutSectionProps) => {
         >
           <Reveal as="div" className={TEXT_COLUMN_CLASS}>
             <h2 className={TITLE_CLASS}>{title}</h2>
-            <RichText content={body} className={BODY_CLASS} />
+            {body != null && <RichText content={body} className={BODY_CLASS} />}
             {cta && (
               <div className={CTA_WRAPPER_CLASS}>
                 <SharedCtaButton cta={cta} />

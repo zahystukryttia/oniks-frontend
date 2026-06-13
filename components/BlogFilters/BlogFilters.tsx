@@ -3,17 +3,10 @@
 import { useTranslations } from 'next-intl';
 
 import { Link, usePathname } from '@/lib/i18n/navigation';
-import type { TTag } from '@/models/article.model';
 import { cn } from '@/utils/cn.util';
 
-type TBlogFiltersProps = {
-  tags: TTag[];
-  activeTags: string[];
-};
-
-const CHIP_BASE = 'inline-flex items-center rounded-full border px-4 py-1.5 text-sm leading-5 transition-colors';
-const CHIP_INACTIVE = 'border-neutral-300 text-text-secondary hover:border-accent-lemon hover:text-text-primary';
-const CHIP_ACTIVE = 'border-accent-lemon bg-accent-lemon text-text-primary font-medium';
+import { CHIP_ACTIVE, CHIP_BASE, CHIP_INACTIVE, LABEL_CLASS, ROOT_CLASS } from './BlogFilters.styles';
+import type { TBlogFiltersProps } from './BlogFilters.types';
 
 const buildTagUrl = (pathname: string, activeTags: string[], clickedSlug: string) => {
   const next = activeTags.includes(clickedSlug)
@@ -33,8 +26,8 @@ const BlogFilters = ({ tags, activeTags }: TBlogFiltersProps) => {
   if (tags.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <span className="text-text-primary text-sm">{t('label')}</span>
+    <div className={ROOT_CLASS}>
+      <span className={LABEL_CLASS}>{t('label')}</span>
       {tags.map((tag) => {
         const isActive = activeTags.includes(tag.slug);
         const href = buildTagUrl(pathname, activeTags, tag.slug);
