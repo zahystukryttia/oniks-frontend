@@ -106,6 +106,9 @@ const homePagePopulate = {
       'sections.rich-text': {
         populate: { options: true },
       },
+      'sections.prose': {
+        populate: { options: true },
+      },
       'sections.split-text': {
         populate: { options: true },
       },
@@ -164,6 +167,7 @@ const shelterTypeDetailPopulate = {
       'sections.hero': { populate: '*' },
       'sections.about': { populate: '*' },
       'sections.rich-text': { populate: { options: true } },
+      'sections.prose': { populate: { options: true } },
       'sections.split-text': { populate: { options: true } },
       'sections.video': {
         populate: { video: true },

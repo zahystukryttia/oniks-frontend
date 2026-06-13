@@ -13,6 +13,7 @@ import GallerySectionServer from './GallerySection/GallerySectionServer';
 import HeroSection from './HeroSection/HeroSection';
 import MedallionFeaturesSection from './MedallionFeaturesSection/MedallionFeaturesSection';
 import ProjectsSection from './ProjectsSection/ProjectsSection';
+import ProseSection from './ProseSection/ProseSection';
 import RichTextSection from './RichTextSection/RichTextSection';
 import ShelterComparisonSection from './ShelterComparisonSection/ShelterComparisonSection';
 import ShelterTypesSection from './ShelterTypesSection/ShelterTypesSection';
@@ -29,6 +30,9 @@ const renderBlock = (block: TPageBlock): ReactNode => {
 
     case 'sections.about':
       return <AboutSection key={key} data={block} />;
+
+    case 'sections.prose':
+      return <ProseSection key={key} data={block} />;
 
     case 'sections.rich-text':
       return <RichTextSection key={key} data={block} />;

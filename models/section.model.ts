@@ -255,6 +255,14 @@ type TStrapiRichTextBlock = {
   options: TNullable<TStrapiBlockOptions>;
 };
 
+type TStrapiProseBlock = {
+  __component: 'sections.prose';
+  id: number;
+  title: TNullable<string>;
+  body: unknown;
+  options: TNullable<TStrapiBlockOptions>;
+};
+
 type TStrapiSplitTextBlock = {
   __component: 'sections.split-text';
   id: number;
@@ -286,7 +294,8 @@ type TPageBlock =
   | TStrapiCtaBannerBlock
   | TStrapiShelterComparisonBlock
   | TStrapiContactSectionBlock
-  | TStrapiShelterNavBlock;
+  | TStrapiShelterNavBlock
+  | TStrapiProseBlock;
 
 export type {
   TStrapiBlockOptions,
@@ -321,6 +330,7 @@ export type {
   TStrapiCertificateItem,
   TStrapiCertificatesBlock,
   TStrapiRichTextBlock,
+  TStrapiProseBlock,
   TStrapiSplitTextBlock,
   TStrapiVideoBlock,
   TStrapiShelterNavBlock,
