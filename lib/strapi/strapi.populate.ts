@@ -270,6 +270,17 @@ const shelterTypeComparisonPopulate = {
   comparisonSpecs: true,
 } as const;
 
+const articleListPopulate = {
+  coverImage: true,
+  tags: true,
+} as const;
+
+const articleDetailPopulate = {
+  coverImage: true,
+  tags: true,
+  seo: sharedSeoPopulate,
+} as const;
+
 export {
   homePagePopulate,
   globalPopulate,
@@ -277,4 +288,6 @@ export {
   shelterTypeListPopulate,
   shelterTypeDetailPopulate,
   shelterTypeComparisonPopulate,
+  articleListPopulate,
+  articleDetailPopulate,
 };

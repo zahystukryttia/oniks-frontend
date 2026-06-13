@@ -11,6 +11,28 @@
     "menu": "Menu",
     "learnMore": "Learn more"
   },
+  "blog": {
+    "search": {
+      "placeholder": "Search articles...",
+      "button": "Search"
+    },
+    "filters": {
+      "label": "Filter by topic"
+    },
+    "empty": {
+      "noArticles": "No articles yet",
+      "noResults": "Nothing found for your query",
+      "resetFilters": "Reset filters"
+    },
+    "card": {
+      "readMore": "Read more"
+    },
+    "article": {
+      "back": "Back to Blog",
+      "author": "Author:",
+      "readingTime": "{minutes} min read"
+    }
+  },
   "form": {
     "requiredHint": "Fields marked with * are required",
     "fields": {

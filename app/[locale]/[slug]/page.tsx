@@ -17,6 +17,7 @@ export const generateStaticParams = async () => {
   for (const locale of routing.locales) {
     const pages = await getPageSlugs({ locale });
     for (const page of pages) {
+      if (page.slug === 'blog') continue;
       params.push({ locale, slug: page.slug });
     }
   }

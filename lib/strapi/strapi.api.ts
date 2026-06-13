@@ -1,16 +1,19 @@
 import { cache } from 'react';
 
+import type { TArticle, TTag } from '@/models/article.model';
 import type { TCtaBlock } from '@/models/ctaBlock.model';
 import type { TGalleryBlock } from '@/models/galleryBlock.model';
 import type { TGlobal } from '@/models/global.model';
 import type { TPage } from '@/models/page.model';
 import type { TShelterType } from '@/models/shelterType.model';
-import type { TStrapiCollectionResponse, TStrapiSingleResponse } from '@/models/strapi.model';
+import type { TStrapiCollectionResponse, TStrapiPaginationMeta, TStrapiSingleResponse } from '@/models/strapi.model';
 import type { TNullable } from '@/types/utility.type';
 
 import { strapiFetch } from './strapi.client';
 import { STRAPI_CACHE_TAG } from './strapi.constants';
 import {
+  articleDetailPopulate,
+  articleListPopulate,
   galleryBlockPopulate,
   globalPopulate,
   homePagePopulate,
@@ -164,6 +167,85 @@ const getPageSlugs = async ({ locale }: TFetchByLocale): Promise<{ slug: string 
   return response.data;
 };
 
+type TGetArticlesParams = TFetchByLocale & {
+  search?: string;
+  tags?: string[];
+  page?: number;
+  pageSize?: number;
+};
+
+type TGetArticlesResult = {
+  data: TArticle[];
+  meta: { pagination: TStrapiPaginationMeta };
+};
+
+const getArticles = async ({
+  locale,
+  search,
+  tags = [],
+  page = 1,
+  pageSize = 6,
+}: TGetArticlesParams): Promise<TGetArticlesResult> => {
+  const filters: Record<string, unknown> = {};
+
+  if (search) {
+    filters.$or = [{ title: { $containsi: search } }, { excerpt: { $containsi: search } }];
+  }
+
+  if (tags.length > 0) {
+    filters.tags = { slug: { $in: tags } };
+  }
+
+  const response = await strapiFetch<TStrapiCollectionResponse<TArticle>>('/articles', {
+    query: {
+      locale,
+      filters,
+      populate: articleListPopulate,
+      sort: 'publishedAt:desc',
+      pagination: { page, pageSize },
+    },
+    tags: [STRAPI_CACHE_TAG.Article],
+  });
+
+  return response;
+};
+
+const getTags = async ({ locale }: TFetchByLocale): Promise<TTag[]> => {
+  const response = await strapiFetch<TStrapiCollectionResponse<TTag>>('/tags', {
+    query: { locale, pagination: { pageSize: 100 } },
+    tags: [STRAPI_CACHE_TAG.Tag],
+  });
+
+  return response.data;
+};
+
+const getArticleBySlug = async ({ slug, locale }: { slug: string; locale: string }): Promise<TNullable<TArticle>> => {
+  const response = await strapiFetch<TStrapiCollectionResponse<TArticle>>('/articles', {
+    query: {
+      locale,
+      filters: { slug: { $eq: slug } },
+      populate: articleDetailPopulate,
+      pagination: { pageSize: 1 },
+    },
+    tags: [STRAPI_CACHE_TAG.Article, `${STRAPI_CACHE_TAG.Article}:${slug}:${locale}`],
+  });
+
+  return response.data[0] ?? null;
+};
+
+const getArticleSlugs = async ({ locale }: TFetchByLocale): Promise<{ slug: string }[]> => {
+  const response = await strapiFetch<TStrapiCollectionResponse<{ slug: string }>>('/articles', {
+    query: {
+      locale,
+      fields: ['slug'],
+      pagination: { pageSize: 200 },
+    },
+    tags: [STRAPI_CACHE_TAG.Article],
+  });
+
+  return response.data;
+};
+
 export {
   getHomePage,
   getPageBySlug,
@@ -174,4 +256,8 @@ export {
   getShelterTypeBySlug,
   getCtaBlockBySlug,
   getGalleryBlockBySlug,
+  getArticles,
+  getTags,
+  getArticleBySlug,
+  getArticleSlugs,
 };

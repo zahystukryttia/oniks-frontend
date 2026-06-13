@@ -16,6 +16,8 @@ const STRAPI_CACHE_TAG = {
   CtaBlock: 'strapi:cta-block',
   GalleryBlock: 'strapi:gallery-block',
   Global: 'strapi:global',
+  Article: 'strapi:article',
+  Tag: 'strapi:tag',
 } as const;
 
 const DEFAULT_REVALIDATE_SECONDS = 3600;

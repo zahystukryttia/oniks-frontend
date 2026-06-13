@@ -11,6 +11,28 @@
     "menu": "Меню",
     "learnMore": "Детальніше"
   },
+  "blog": {
+    "search": {
+      "placeholder": "Пошук статей...",
+      "button": "Пошук"
+    },
+    "filters": {
+      "label": "Фільтрувати за темою"
+    },
+    "empty": {
+      "noArticles": "Статей поки немає",
+      "noResults": "За вашим запитом нічого не знайдено",
+      "resetFilters": "Скинути фільтри"
+    },
+    "card": {
+      "readMore": "Читати далі"
+    },
+    "article": {
+      "back": "Повернутись до «Блог новин»",
+      "author": "Автор:",
+      "readingTime": "{minutes} хв читання"
+    }
+  },
   "form": {
     "requiredHint": "Поля помічені * обов'язкові до заповнення",
     "fields": {
