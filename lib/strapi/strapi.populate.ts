@@ -278,6 +278,7 @@ const articleListPopulate = {
 const articleDetailPopulate = {
   coverImage: true,
   tags: true,
+  gallery: { populate: { file: true, cover: true } },
   seo: sharedSeoPopulate,
 } as const;
 

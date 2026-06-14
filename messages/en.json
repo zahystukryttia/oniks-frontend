@@ -30,7 +30,10 @@
     "article": {
       "back": "Back to Blog",
       "author": "Author:",
-      "readingTime": "{minutes} min read"
+      "readingTime": "{minutes} min read",
+      "share": "Share article:",
+      "prevArticle": "Previous article",
+      "nextArticle": "Next article"
     }
   },
   "notFound": {

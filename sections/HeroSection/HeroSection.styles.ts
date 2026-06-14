@@ -41,14 +41,13 @@ const MEDIA_COLUMN_CLASS = 'aspect-[4/3] w-full overflow-hidden rounded-md';
 
 const BREADCRUMB_DESKTOP_REVEAL_CLASS = 'absolute mb-6 hidden xl:block';
 
-const BREADCRUMB_LINK_BASE_CLASS = 'flex items-center gap-2.5 text-[14px] leading-5 font-extralight tracking-wide';
+const BREADCRUMB_LINK_BASE_CLASS = 'flex items-center gap-2.5 text-sm transition-colors';
 
-const BREADCRUMB_LINK_MOBILE_BASE_CLASS =
-  'flex items-center gap-2.5 text-[14px] leading-5 font-extralight tracking-wide xl:hidden';
+const BREADCRUMB_LINK_MOBILE_BASE_CLASS = 'flex items-center gap-2.5 text-sm transition-colors xl:hidden';
 
 const BREADCRUMB_LINK_DARK_CLASS = 'text-text-inverse/60 hover:text-text-inverse';
 
-const BREADCRUMB_LINK_LIGHT_CLASS = 'text-text-primary hover:text-text-secondary';
+const BREADCRUMB_LINK_LIGHT_CLASS = 'text-text-secondary hover:text-text-primary';
 
 export {
   HERO_PADDING_CLASS,

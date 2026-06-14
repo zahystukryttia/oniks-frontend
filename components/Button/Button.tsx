@@ -17,6 +17,7 @@ type TButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & 
   href?: string;
   isExternal?: boolean;
   openInNewTab?: boolean;
+  scroll?: boolean;
 };
 
 const Button = ({
@@ -25,6 +26,7 @@ const Button = ({
   href,
   isExternal = false,
   openInNewTab = false,
+  scroll,
   size = BUTTON_SIZE.Lg,
   variant = BUTTON_VARIANT.Primary,
   ...rest
@@ -43,7 +45,7 @@ const Button = ({
   }
 
   if (href !== undefined) {
-    const isSamePage = href === pathname;
+    const isSamePage = href === pathname && (typeof window === 'undefined' || !window.location.search);
 
     const handleSamePageClick = isSamePage
       ? (e: MouseEvent<HTMLAnchorElement>) => {
@@ -53,7 +55,14 @@ const Button = ({
       : undefined;
 
     return (
-      <Link href={href} target={targetAttr} rel={relAttr} className={composedClassName} onClick={handleSamePageClick}>
+      <Link
+        href={href}
+        target={targetAttr}
+        rel={relAttr}
+        scroll={scroll}
+        className={composedClassName}
+        onClick={handleSamePageClick}
+      >
         {children}
       </Link>
     );

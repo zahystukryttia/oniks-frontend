@@ -3,14 +3,16 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import ArrowIcon from '@/components/ArrowIcon/ArrowIcon';
+import ArticleBackButton from '@/components/ArticleBackButton/ArticleBackButton';
+import ArticleGallery from '@/components/ArticleGallery/ArticleGallery';
+import ArticleNavigation from '@/components/ArticleNavigation/ArticleNavigation';
+import ArticleShare from '@/components/ArticleShare/ArticleShare';
 import Badge from '@/components/Badge/Badge';
 import Container from '@/components/Container/Container';
 import RichText from '@/components/RichText/RichText';
-import { Link } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
-import { getArticleBySlug, getArticleSlugs, getGlobal } from '@/lib/strapi/strapi.api';
+import { getAdjacentArticles, getArticleBySlug, getArticleSlugs, getGlobal } from '@/lib/strapi/strapi.api';
 import { resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 import { BODY_CLASS } from '@/sections/ProseSection/ProseSection.styles';
 
@@ -57,7 +59,9 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
 
   if (!article) notFound();
 
-  const { title, excerpt, coverImage, tags, author, readingTime, publishedAt, body } = article;
+  const { prev, next } = await getAdjacentArticles({ locale, slug, publishedAt: article.publishedAt });
+
+  const { title, excerpt, coverImage, tags, author, readingTime, publishedAt, body, gallery } = article;
   const coverUrl = coverImage ? resolveStrapiMediaUrl(coverImage.url) : null;
 
   const formattedDate = new Intl.DateTimeFormat(locale === 'uk' ? 'uk-UA' : 'en-GB', {
@@ -67,18 +71,15 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
   }).format(new Date(publishedAt));
 
   return (
-    <main className="flex flex-1 flex-col py-8 lg:py-12">
+    <main className="flex flex-1 flex-col pt-24 pb-12 md:pt-36 md:pb-20">
       <Container>
-        <div className="mx-auto flex max-w-170 flex-col gap-8">
-          <Link
-            href="/blog"
-            className="text-text-secondary hover:text-text-primary inline-flex items-center gap-2 text-sm transition-colors"
-          >
-            <ArrowIcon direction="left" className="shrink-0" />
-            {t('back')}
-          </Link>
+        <div className="mx-auto flex max-w-[800px] flex-col gap-8">
+          <div className="mb-2">
+            <ArticleBackButton label={t('back')} fallback="/blog" />
+          </div>
 
-          <div className="flex flex-col gap-4 pt-4">
+          <div className="flex flex-col gap-4">
+            <h1 className="heading-h2 text-text-primary">{title}</h1>
             {tags.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {tags.map((tag) => (
@@ -86,16 +87,26 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
                 ))}
               </div>
             )}
-            <h1 className="heading-h2 text-text-primary">{title}</h1>
-            {excerpt && <p className="text-text-secondary text-[18px] leading-[1.6] font-light">{excerpt}</p>}
-            <div className="text-text-secondary flex flex-wrap items-center gap-4 border-t border-neutral-200 pt-4 text-sm">
+            {excerpt && <p className="mt-4 text-[18px] leading-[1.6] font-light text-[#4f4d4c]">{excerpt}</p>}
+            <div className="mt-8 flex flex-wrap items-center">
               {author && (
-                <span>
-                  <span className="font-medium">{t('author')}</span> {author}
-                </span>
+                <>
+                  <span className="text-[14px] leading-[1.5] text-[#4f4d4c]">
+                    <span className="font-normal">{t('author')}</span>
+                    <span className="ml-2 font-bold">{author}</span>
+                  </span>
+                  <Dot />
+                </>
               )}
-              <span>{formattedDate}</span>
-              {readingTime && <span>{t('readingTime', { minutes: readingTime })}</span>}
+              <span className="text-[14px] leading-[1.5] font-normal text-[#4f4d4c]">{formattedDate}</span>
+              {readingTime && (
+                <>
+                  <Dot />
+                  <span className="text-[14px] leading-[1.5] font-normal text-[#4f4d4c]">
+                    {t('readingTime', { minutes: readingTime })}
+                  </span>
+                </>
+              )}
             </div>
           </div>
 
@@ -113,10 +124,18 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
           )}
 
           {body && <RichText content={body} className={BODY_CLASS} />}
+
+          {gallery.length > 0 && <ArticleGallery items={gallery} />}
+
+          <ArticleShare />
+
+          <ArticleNavigation prev={prev} next={next} />
         </div>
       </Container>
     </main>
   );
 };
+
+const Dot = () => <span className="mx-6 inline-block h-[3px] w-[3px] shrink-0 rounded-full bg-[#4f4d4c]" />;
 
 export default ArticlePage;

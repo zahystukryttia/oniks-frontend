@@ -1,5 +1,6 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { Link, usePathname } from '@/lib/i18n/navigation';
@@ -8,20 +9,25 @@ import { cn } from '@/utils/cn.util';
 import { CHIP_ACTIVE, CHIP_BASE, CHIP_INACTIVE, LABEL_CLASS, ROOT_CLASS } from './BlogFilters.styles';
 import type { TBlogFiltersProps } from './BlogFilters.types';
 
-const buildTagUrl = (pathname: string, activeTags: string[], clickedSlug: string) => {
-  const next = activeTags.includes(clickedSlug)
-    ? activeTags.filter((t) => t !== clickedSlug)
-    : [...activeTags, clickedSlug];
+const buildTagUrl = (pathname: string, searchParams: URLSearchParams, clickedSlug: string) => {
+  const currentTags = searchParams.getAll('tag');
+  const next = currentTags.includes(clickedSlug)
+    ? currentTags.filter((t) => t !== clickedSlug)
+    : [...currentTags, clickedSlug];
 
-  const params = new URLSearchParams();
+  const params = new URLSearchParams(searchParams.toString());
+  params.delete('tag');
+  params.delete('page');
   next.forEach((t) => params.append('tag', t));
   const qs = params.toString();
   return qs ? `${pathname}?${qs}` : pathname;
 };
 
-const BlogFilters = ({ tags, activeTags }: TBlogFiltersProps) => {
+const BlogFilters = ({ tags }: TBlogFiltersProps) => {
   const t = useTranslations('blog.filters');
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const activeTags = searchParams.getAll('tag');
 
   if (tags.length === 0) return null;
 
@@ -30,7 +36,7 @@ const BlogFilters = ({ tags, activeTags }: TBlogFiltersProps) => {
       <span className={LABEL_CLASS}>{t('label')}</span>
       {tags.map((tag) => {
         const isActive = activeTags.includes(tag.slug);
-        const href = buildTagUrl(pathname, activeTags, tag.slug);
+        const href = buildTagUrl(pathname, searchParams, tag.slug);
 
         return (
           <Link

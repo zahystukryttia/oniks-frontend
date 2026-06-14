@@ -1,5 +1,6 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useCallback, useRef, useState } from 'react';
 
@@ -18,18 +19,28 @@ const BlogSearch = ({ defaultValue }: TBlogSearchProps) => {
   const t = useTranslations('blog.search');
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const inputRef = useRef<HTMLInputElement>(null);
   const [hasValue, setHasValue] = useState(!!defaultValue);
+
+  const navigate = useCallback(
+    (q: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (q) params.set('q', q);
+      else params.delete('q');
+      params.delete('page');
+      const qs = params.toString();
+      router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [router, pathname, searchParams]
+  );
 
   const handleSubmit = useCallback(
     (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-      const q = inputRef.current?.value.trim() ?? '';
-      const params = new URLSearchParams();
-      if (q) params.set('q', q);
-      router.push(`${pathname}${params.toString() ? `?${params.toString()}` : ''}`);
+      navigate(inputRef.current?.value.trim() ?? '');
     },
-    [router, pathname]
+    [navigate]
   );
 
   const handleClear = useCallback(() => {
@@ -38,8 +49,8 @@ const BlogSearch = ({ defaultValue }: TBlogSearchProps) => {
       inputRef.current.focus();
     }
     setHasValue(false);
-    router.push(pathname);
-  }, [router, pathname]);
+    navigate('');
+  }, [navigate]);
 
   return (
     <form onSubmit={handleSubmit} className={FORM_CLASS}>

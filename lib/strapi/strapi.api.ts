@@ -188,11 +188,14 @@ const getArticles = async ({
 }: TGetArticlesParams): Promise<TGetArticlesResult> => {
   const filters: Record<string, unknown> = {};
 
-  if (search) {
+  if (search && tags.length > 0) {
+    filters.$and = [
+      { $or: [{ title: { $containsi: search } }, { excerpt: { $containsi: search } }] },
+      { tags: { slug: { $in: tags } } },
+    ];
+  } else if (search) {
     filters.$or = [{ title: { $containsi: search } }, { excerpt: { $containsi: search } }];
-  }
-
-  if (tags.length > 0) {
+  } else if (tags.length > 0) {
     filters.tags = { slug: { $in: tags } };
   }
 
@@ -246,6 +249,48 @@ const getArticleSlugs = async ({ locale }: TFetchByLocale): Promise<{ slug: stri
   return response.data;
 };
 
+type TAdjacentArticle = Pick<TArticle, 'id' | 'slug' | 'title' | 'coverImage'>;
+
+const getAdjacentArticles = async ({
+  locale,
+  slug,
+  publishedAt,
+}: {
+  locale: string;
+  slug: string;
+  publishedAt: string;
+}): Promise<{ prev: TNullable<TAdjacentArticle>; next: TNullable<TAdjacentArticle> }> => {
+  const [prevResponse, nextResponse] = await Promise.all([
+    strapiFetch<TStrapiCollectionResponse<TAdjacentArticle>>('/articles', {
+      query: {
+        locale,
+        fields: ['slug', 'title'],
+        populate: { coverImage: true },
+        filters: { $and: [{ publishedAt: { $gt: publishedAt } }, { slug: { $ne: slug } }] },
+        sort: 'publishedAt:asc',
+        pagination: { pageSize: 1 },
+      },
+      tags: [STRAPI_CACHE_TAG.Article],
+    }),
+    strapiFetch<TStrapiCollectionResponse<TAdjacentArticle>>('/articles', {
+      query: {
+        locale,
+        fields: ['slug', 'title'],
+        populate: { coverImage: true },
+        filters: { $and: [{ publishedAt: { $lt: publishedAt } }, { slug: { $ne: slug } }] },
+        sort: 'publishedAt:desc',
+        pagination: { pageSize: 1 },
+      },
+      tags: [STRAPI_CACHE_TAG.Article],
+    }),
+  ]);
+
+  return {
+    prev: prevResponse.data[0] ?? null,
+    next: nextResponse.data[0] ?? null,
+  };
+};
+
 export {
   getHomePage,
   getPageBySlug,
@@ -260,4 +305,5 @@ export {
   getTags,
   getArticleBySlug,
   getArticleSlugs,
+  getAdjacentArticles,
 };

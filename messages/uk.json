@@ -30,7 +30,10 @@
     "article": {
       "back": "Повернутись до «Блог новин»",
       "author": "Автор:",
-      "readingTime": "{minutes} хв читання"
+      "readingTime": "{minutes} хв читання",
+      "share": "Поділитися статтею:",
+      "prevArticle": "Попередня стаття",
+      "nextArticle": "Наступна стаття"
     }
   },
   "notFound": {

@@ -5,9 +5,9 @@ import { Suspense } from 'react';
 import ArticleCard from '@/components/ArticleCard/ArticleCard';
 import BlogFilters from '@/components/BlogFilters/BlogFilters';
 import BlogSearch from '@/components/BlogSearch/BlogSearch';
+import Button from '@/components/Button/Button';
 import Container from '@/components/Container/Container';
 import Pagination from '@/components/Pagination/Pagination';
-import { Link } from '@/lib/i18n/navigation';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
 import { getArticles, getGlobal, getPageBySlug, getTags } from '@/lib/strapi/strapi.api';
 import { renderBlock } from '@/sections/sectionRegistry';
@@ -58,8 +58,12 @@ const BlogPage = async ({ params, searchParams }: TBlogPageProps) => {
         <Container size="wide">
           <div className="flex flex-col gap-[30px]">
             <div className="flex flex-col gap-6">
-              <BlogSearch defaultValue={q} />
-              <BlogFilters tags={tags} activeTags={activeTags} />
+              <Suspense>
+                <BlogSearch defaultValue={q} />
+              </Suspense>
+              <Suspense>
+                <BlogFilters tags={tags} activeTags={activeTags} />
+              </Suspense>
             </div>
 
             <div className="flex min-h-120 flex-col justify-start gap-10">
@@ -100,13 +104,9 @@ const BlogEmpty = async ({ locale, hasActiveFilter }: { locale: string; hasActiv
       <div className="flex flex-col items-center gap-4 text-center">
         <p className="text-text-secondary text-[18px]">{hasActiveFilter ? t('noResults') : t('noArticles')}</p>
         {hasActiveFilter && (
-          <Link
-            href="/blog"
-            scroll={false}
-            className="text-text-primary hover:text-accent-lemon text-[14px] font-medium underline underline-offset-2 transition-colors"
-          >
+          <Button href="/blog" variant="secondary" scroll={false}>
             {t('resetFilters')}
-          </Link>
+          </Button>
         )}
       </div>
     </div>
