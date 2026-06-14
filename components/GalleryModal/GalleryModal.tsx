@@ -17,7 +17,6 @@ import {
   CLOSE_BTN_CLASS,
   CONTENT_CLASS,
   DIALOG_INNER_CLASS,
-  MEDIA_ITEM_IFRAME_CLASS,
   MEDIA_ITEM_VIDEO_CLASS,
   MEDIA_WRAPPER_CLASS,
   META_TAGS_CLASS,
@@ -260,4 +259,5 @@ const ModalThumbnail = ({
 };
 
 export default GalleryModal;
+export { ModalThumbnail };
 export type { TModalTag };

@@ -88,7 +88,7 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
               </div>
             )}
             {excerpt && <p className="mt-4 text-[18px] leading-[1.6] font-light text-[#4f4d4c]">{excerpt}</p>}
-            <div className="mt-4 flex flex-col gap-1.5">
+            <div className="mt-4 flex flex-col gap-1.5 md:hidden">
               {author && (
                 <span className="text-[14px] leading-[1.5] text-[#4f4d4c]">
                   <span className="font-normal">{t('author')}</span>
@@ -100,10 +100,30 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
                 {readingTime && <span>{t('readingTime', { minutes: readingTime })}</span>}
               </div>
             </div>
+            <div className="mt-8 hidden flex-wrap items-center md:flex">
+              {author && (
+                <>
+                  <span className="text-[14px] leading-[1.5] text-[#4f4d4c]">
+                    <span className="font-normal">{t('author')}</span>
+                    <span className="ml-2 font-bold">{author}</span>
+                  </span>
+                  <Dot />
+                </>
+              )}
+              <span className="text-[14px] leading-[1.5] font-normal text-[#4f4d4c]">{formattedDate}</span>
+              {readingTime && (
+                <>
+                  <Dot />
+                  <span className="text-[14px] leading-[1.5] font-normal text-[#4f4d4c]">
+                    {t('readingTime', { minutes: readingTime })}
+                  </span>
+                </>
+              )}
+            </div>
           </div>
 
           {coverUrl && (
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
+            <div className="relative aspect-video w-full overflow-hidden rounded-3xl">
               <Image
                 src={coverUrl}
                 alt={coverImage?.alternativeText ?? title}
@@ -127,5 +147,7 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
     </main>
   );
 };
+
+const Dot = () => <span className="mx-6 inline-block h-[3px] w-[3px] shrink-0 rounded-full bg-[#4f4d4c]" />;
 
 export default ArticlePage;

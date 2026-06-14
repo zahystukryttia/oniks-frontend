@@ -4,23 +4,18 @@ import Image from 'next/image';
 import { useState } from 'react';
 
 import ArrowIcon from '@/components/ArrowIcon/ArrowIcon';
-import GalleryModal from '@/components/GalleryModal/GalleryModal';
+import GalleryModal, { ModalThumbnail } from '@/components/GalleryModal/GalleryModal';
 import PlayIcon from '@/components/icons/PlayIcon';
 import ZoomIcon from '@/components/icons/ZoomIcon';
 import { resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 import { getYouTubeThumbnail, isYouTubeUrl } from '@/lib/youtube.util';
 import type { TGalleryItem } from '@/models/galleryItem.model';
-import { cn } from '@/utils/cn.util';
 
 import {
   MAIN_PREVIEW_BTN_CLASS,
   MAIN_PREVIEW_OVERLAY_CLASS,
   NAV_BTN_CLASS,
   ROOT_CLASS,
-  THUMB_ACTIVE_CLASS,
-  THUMB_BASE_CLASS,
-  THUMB_FALLBACK_CLASS,
-  THUMB_INACTIVE_CLASS,
   THUMB_LIST_CLASS,
   THUMBS_WRAPPER_CLASS,
   ZOOM_ICON_CLASS,
@@ -51,13 +46,13 @@ const ArticleGallery = ({ items }: TArticleGalleryProps) => {
 
   const activeItem = items[activeIndex] ?? null;
   const showThumbs = items.length >= 2;
-  const showCarouselNav = items.length > THUMBS_VISIBLE;
-  const visibleThumbs = showCarouselNav ? items.slice(thumbStart, thumbStart + THUMBS_VISIBLE) : items;
+  const showThumbScroll = items.length > THUMBS_VISIBLE;
+  const visibleThumbs = showThumbScroll ? items.slice(thumbStart, thumbStart + THUMBS_VISIBLE) : items;
 
   const goTo = (index: number) => {
     const wrapped = (index + items.length) % items.length;
     setActiveIndex(wrapped);
-    if (showCarouselNav) {
+    if (showThumbScroll) {
       if (wrapped < thumbStart) {
         setThumbStart(wrapped);
       } else if (wrapped >= thumbStart + THUMBS_VISIBLE) {
@@ -98,49 +93,27 @@ const ArticleGallery = ({ items }: TArticleGalleryProps) => {
 
       {showThumbs && (
         <div className={THUMBS_WRAPPER_CLASS}>
-          {showCarouselNav && (
-            <button type="button" onClick={() => goTo(activeIndex - 1)} className={NAV_BTN_CLASS} aria-label="Previous">
-              <ArrowIcon direction="left" />
-            </button>
-          )}
+          <button type="button" onClick={() => goTo(activeIndex - 1)} className={NAV_BTN_CLASS} aria-label="Previous">
+            <ArrowIcon direction="left" />
+          </button>
 
           <div className={THUMB_LIST_CLASS}>
             {visibleThumbs.map((item, slotIndex) => {
-              const realIndex = showCarouselNav ? thumbStart + slotIndex : slotIndex;
-              const { url: thumbUrl, isVideo } = getItemThumbnail(item);
-
+              const realIndex = showThumbScroll ? thumbStart + slotIndex : slotIndex;
               return (
-                <button
+                <ModalThumbnail
                   key={item.id}
-                  type="button"
+                  item={item}
+                  isActive={activeIndex === realIndex}
                   onClick={() => goTo(realIndex)}
-                  style={{ width: 150, height: 100 }}
-                  className={cn(
-                    THUMB_BASE_CLASS,
-                    activeIndex === realIndex ? THUMB_ACTIVE_CLASS : THUMB_INACTIVE_CLASS
-                  )}
-                  aria-label={item.file?.alternativeText ?? `Media ${realIndex + 1}`}
-                >
-                  {thumbUrl ? (
-                    <Image src={thumbUrl} alt="" fill sizes="150px" className="object-cover" draggable={false} />
-                  ) : (
-                    <div className={THUMB_FALLBACK_CLASS} />
-                  )}
-                  {isVideo && (
-                    <span className="absolute inset-0 flex items-center justify-center">
-                      <PlayIcon size={20} />
-                    </span>
-                  )}
-                </button>
+                />
               );
             })}
           </div>
 
-          {showCarouselNav && (
-            <button type="button" onClick={() => goTo(activeIndex + 1)} className={NAV_BTN_CLASS} aria-label="Next">
-              <ArrowIcon direction="right" />
-            </button>
-          )}
+          <button type="button" onClick={() => goTo(activeIndex + 1)} className={NAV_BTN_CLASS} aria-label="Next">
+            <ArrowIcon direction="right" />
+          </button>
         </div>
       )}
     </div>
