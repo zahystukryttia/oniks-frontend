@@ -71,7 +71,7 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
   }).format(new Date(publishedAt));
 
   return (
-    <main className="flex flex-1 flex-col pt-24 pb-12 md:pt-36 md:pb-20">
+    <main className="flex flex-1 flex-col pt-[115px] pb-12 md:pt-36 md:pb-20">
       <Container>
         <div className="mx-auto flex max-w-[800px] flex-col gap-8">
           <div className="mb-2">
@@ -88,25 +88,17 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
               </div>
             )}
             {excerpt && <p className="mt-4 text-[18px] leading-[1.6] font-light text-[#4f4d4c]">{excerpt}</p>}
-            <div className="mt-8 flex flex-wrap items-center">
+            <div className="mt-4 flex flex-col gap-1.5">
               {author && (
-                <>
-                  <span className="text-[14px] leading-[1.5] text-[#4f4d4c]">
-                    <span className="font-normal">{t('author')}</span>
-                    <span className="ml-2 font-bold">{author}</span>
-                  </span>
-                  <Dot />
-                </>
+                <span className="text-[14px] leading-[1.5] text-[#4f4d4c]">
+                  <span className="font-normal">{t('author')}</span>
+                  <span className="ml-2 font-bold">{author}</span>
+                </span>
               )}
-              <span className="text-[14px] leading-[1.5] font-normal text-[#4f4d4c]">{formattedDate}</span>
-              {readingTime && (
-                <>
-                  <Dot />
-                  <span className="text-[14px] leading-[1.5] font-normal text-[#4f4d4c]">
-                    {t('readingTime', { minutes: readingTime })}
-                  </span>
-                </>
-              )}
+              <div className="flex items-center justify-between text-[14px] leading-[1.5] font-normal text-[#4f4d4c]">
+                <span>{formattedDate}</span>
+                {readingTime && <span>{t('readingTime', { minutes: readingTime })}</span>}
+              </div>
             </div>
           </div>
 
@@ -135,7 +127,5 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
     </main>
   );
 };
-
-const Dot = () => <span className="mx-6 inline-block h-[3px] w-[3px] shrink-0 rounded-full bg-[#4f4d4c]" />;
 
 export default ArticlePage;
