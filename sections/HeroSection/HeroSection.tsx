@@ -151,6 +151,9 @@ const HeroSection = ({ data }: THeroSectionProps) => {
                   alt={media.alternativeText ?? ''}
                   width={media.width ?? 1200}
                   height={media.height ?? 900}
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className={IMAGE_CLASS}
                 />
               )}

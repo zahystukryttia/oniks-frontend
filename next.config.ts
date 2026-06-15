@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+    // Cache optimized images for 30 days (default is 60 seconds)
+    minimumCacheTTL: 2592000,
   },
 
   async headers() {
@@ -35,6 +37,16 @@ const nextConfig: NextConfig = {
             value: 'frame-ancestors *',
           },
         ],
+      },
+      {
+        // Cache static Next.js assets (JS/CSS chunks) for 1 year — they have content hashes in filenames
+        source: '/_next/static/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        // Cache Next.js optimized images for 30 days
+        source: '/_next/image/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }],
       },
     ];
   },
