@@ -24,20 +24,6 @@ import {
 
 type TFetchByLocale = { locale: string };
 
-const getHomePage = async ({ locale }: TFetchByLocale): Promise<TNullable<TPage>> => {
-  const response = await strapiFetch<TStrapiCollectionResponse<TPage>>('/pages', {
-    query: {
-      locale,
-      filters: { isHome: { $eq: true } },
-      populate: homePagePopulate,
-      pagination: { pageSize: 1 },
-    },
-    tags: [STRAPI_CACHE_TAG.Page, `${STRAPI_CACHE_TAG.Page}:home:${locale}`],
-  });
-
-  return response.data[0] ?? null;
-};
-
 const getPageBySlug = async ({ slug, locale }: { slug: string; locale: string }): Promise<TNullable<TPage>> => {
   const response = await strapiFetch<TStrapiCollectionResponse<TPage>>('/pages', {
     query: {
@@ -60,6 +46,15 @@ const getGlobal = cache(async ({ locale }: TFetchByLocale): Promise<TGlobal> => 
 
   return response.data;
 });
+
+const getHomePage = async ({ locale }: TFetchByLocale): Promise<TNullable<TPage>> => {
+  const global = await getGlobal({ locale });
+  const homeSlug = global.homeSlug;
+
+  if (!homeSlug) return null;
+
+  return getPageBySlug({ slug: homeSlug, locale });
+};
 
 type TGetShelterTypesParams = TFetchByLocale & {
   featured?: boolean;
@@ -157,7 +152,6 @@ const getPageSlugs = async ({ locale }: TFetchByLocale): Promise<{ slug: string 
   const response = await strapiFetch<TStrapiCollectionResponse<{ slug: string }>>('/pages', {
     query: {
       locale,
-      filters: { isHome: { $eq: false } },
       fields: ['slug'],
       pagination: { pageSize: 100 },
     },

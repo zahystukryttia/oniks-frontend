@@ -81,6 +81,7 @@ type TGlobal = {
   contacts: TNullable<TStrapiContacts>;
   socials: TStrapiSocialLink[];
   shelterListingSlug: TNullable<string>;
+  homeSlug: TNullable<string>;
   /** Shared copy for the contact form modal and the Contacts page section. */
   contactForm: TNullable<TStrapiContactFormData>;
   locale: string;

@@ -15,7 +15,6 @@ type TPage = {
   documentId: string;
   title: string;
   slug: string;
-  isHome: boolean;
   locale: string;
   seo: TNullable<TStrapiSeo>;
   blocks: TPageBlock[];
