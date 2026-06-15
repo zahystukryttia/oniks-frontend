@@ -222,7 +222,15 @@ const VideoPlayer = ({ src }: TVideoPlayerProps) => {
   return (
     <div className="flex flex-col">
       <div className={`${VIDEO_PLAYER_WRAPPER_CLASS} cursor-pointer`} onClick={!showSoundHint ? togglePlay : undefined}>
-        <video ref={videoRef} src={src} muted playsInline preload="auto" className={VIDEO_PLAYER_VIDEO_CLASS} />
+        <video
+          ref={videoRef}
+          src={src}
+          muted
+          playsInline
+          preload="none"
+          className={VIDEO_PLAYER_VIDEO_CLASS}
+          suppressHydrationWarning
+        />
 
         {/* Sound hint overlay */}
         {showSoundHint && (

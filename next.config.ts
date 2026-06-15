@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     // Cache optimized images for 30 days (default is 60 seconds)
     minimumCacheTTL: 2592000,
+    qualities: [65, 75],
   },
 
   async headers() {
