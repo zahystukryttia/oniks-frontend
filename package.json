@@ -22,6 +22,7 @@
     "framer-motion": "^11.18.0",
     "next": "16.2.4",
     "next-intl": "^4.10.0",
+    "nextjs-toploader": "^3.9.17",
     "qs": "^6.15.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

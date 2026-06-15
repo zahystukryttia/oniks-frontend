@@ -3,11 +3,13 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import NextTopLoader from 'nextjs-toploader';
 import type { ReactNode } from 'react';
 import { Toaster } from 'sonner';
 
 import Footer from '@/components/Footer/Footer';
 import Header from '@/components/Header/Header';
+import ScrollToTop from '@/components/ScrollToTop/ScrollToTop';
 import TopBanner from '@/components/TopBanner/TopBanner';
 import { eUkraine, eUkraineHead } from '@/fonts/eUkraine.font';
 import { ContactFormDataProvider } from '@/lib/contactForm/ContactFormDataContext';
@@ -65,6 +67,8 @@ const LocaleLayout = async ({ children, params }: TLocaleLayoutProps) => {
   return (
     <html lang={locale} className={`${eUkraine.variable} ${eUkraineHead.variable} h-full antialiased`}>
       <body className="bg-surface-page text-text-primary flex min-h-full flex-col">
+        <NextTopLoader color="#4d4d4d" height={4} showSpinner={false} />
+        <ScrollToTop />
         <NextIntlClientProvider>
           <ContactFormDataProvider value={global.contactForm}>
             <SlugByLocaleProvider initialValue={slugByLocale}>
