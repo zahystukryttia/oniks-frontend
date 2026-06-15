@@ -9,6 +9,8 @@ const MODEL_TO_TAGS: Record<string, string[]> = {
   'gallery-block': ['strapi:gallery-block'],
   'social-link': ['strapi:global'],
   'shared-button': ['strapi:page', 'strapi:cta-block'],
+  article: ['strapi:article'],
+  tag: ['strapi:tag'],
 };
 
 type TStrapiWebhookPayload = {
