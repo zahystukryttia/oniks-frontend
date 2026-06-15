@@ -276,6 +276,7 @@ type TStrapiVideoBlock = {
   __component: 'sections.video';
   id: number;
   video: TStrapiMedia;
+  options: TNullable<TStrapiBlockOptions>;
 };
 
 type TPageBlock =
