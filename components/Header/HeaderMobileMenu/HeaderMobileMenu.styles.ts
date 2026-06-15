@@ -6,7 +6,7 @@ const TRIGGER_CLASS =
 const OVERLAY_CLASS = 'fixed inset-0 z-50 bg-black/50 backdrop-blur-sm';
 
 const CONTENT_CLASS =
-  'fixed inset-y-0 right-0 z-50 flex w-full md:w-[360px] flex-col gap-6 bg-surface-page p-6 shadow-xl';
+  'fixed inset-y-0 right-0 z-50 flex w-full md:w-[360px] flex-col gap-4 bg-surface-page p-6 shadow-xl';
 
 const HEADER_ROW_CLASS = 'flex items-center justify-between';
 

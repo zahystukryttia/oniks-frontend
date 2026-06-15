@@ -87,56 +87,58 @@ const HeaderMobileMenu = ({ className, contacts, cta, items, menuLabel }: THeade
                   </Dialog.Close>
                 </div>
 
-                {items.length > 0 && (
-                  <nav>
-                    <ul className={NAV_LIST_CLASS}>
-                      {items.map((item) => (
-                        <li key={item.id} className={NAV_ITEM_CLASS}>
-                          <Link
-                            href={item.href}
-                            className={NAV_LINK_CLASS}
-                            target={item.isExternal ? '_blank' : undefined}
-                            rel={item.isExternal ? 'noopener noreferrer' : undefined}
-                            onClick={handleNavigate}
-                          >
-                            {item.label}
-                          </Link>
-                          {item.children.length > 0 && (
-                            <ul className="flex flex-col gap-5">
-                              {item.children.map((child) => (
-                                <li key={child.id}>
-                                  <Link
-                                    href={child.href}
-                                    className={NAV_SUBLINK_CLASS}
-                                    target={child.isExternal ? '_blank' : undefined}
-                                    rel={child.isExternal ? 'noopener noreferrer' : undefined}
-                                    onClick={handleNavigate}
-                                  >
-                                    {child.label}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                )}
-
-                <div className="mt-auto">
-                  {cta && (
-                    <div className={CTA_WRAPPER_CLASS}>
-                      <SharedCtaButton cta={cta} />
-                    </div>
+                <div className="flex min-h-0 flex-1 touch-pan-y flex-col overflow-y-auto">
+                  {items.length > 0 && (
+                    <nav>
+                      <ul className={NAV_LIST_CLASS}>
+                        {items.map((item) => (
+                          <li key={item.id} className={NAV_ITEM_CLASS}>
+                            <Link
+                              href={item.href}
+                              className={NAV_LINK_CLASS}
+                              target={item.isExternal ? '_blank' : undefined}
+                              rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                              onClick={handleNavigate}
+                            >
+                              {item.label}
+                            </Link>
+                            {item.children.length > 0 && (
+                              <ul className="flex flex-col gap-5">
+                                {item.children.map((child) => (
+                                  <li key={child.id}>
+                                    <Link
+                                      href={child.href}
+                                      className={NAV_SUBLINK_CLASS}
+                                      target={child.isExternal ? '_blank' : undefined}
+                                      rel={child.isExternal ? 'noopener noreferrer' : undefined}
+                                      onClick={handleNavigate}
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </nav>
                   )}
 
-                  {contacts && (
-                    <>
-                      <div className={DIVIDER_CLASS} />
-                      <ContactsBlock contacts={contacts} groupLabelClassName={NAV_GROUP_LABEL_CLASS} />
-                    </>
-                  )}
+                  <div className="mt-auto">
+                    {cta && (
+                      <div className={CTA_WRAPPER_CLASS}>
+                        <SharedCtaButton cta={cta} />
+                      </div>
+                    )}
+
+                    {contacts && (
+                      <>
+                        <div className={DIVIDER_CLASS} />
+                        <ContactsBlock contacts={contacts} groupLabelClassName={NAV_GROUP_LABEL_CLASS} />
+                      </>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             </Dialog.Content>
