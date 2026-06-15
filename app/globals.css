@@ -176,6 +176,24 @@
   }
 }
 
+.cert-grid-item {
+  width: 100%;
+  flex-shrink: 0;
+  flex-grow: 0;
+}
+
+@media (min-width: 768px) {
+  .cert-grid-item {
+    flex-basis: calc(50% - 24px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cert-grid-item {
+    flex-basis: calc(33.333% - 32px);
+  }
+}
+
 body {
   background-color: var(--color-surface-page);
   color: var(--color-text-primary);

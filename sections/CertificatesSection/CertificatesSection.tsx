@@ -4,7 +4,7 @@ import Reveal from '@/components/Motion/Reveal';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
 
 import CertificateCard from './CertificateCard';
-import { GRID_CLASS, HEADER_WRAPPER_CLASS, SUBTITLE_CLASS, TITLE_CLASS } from './CertificatesSection.styles';
+import { HEADER_WRAPPER_CLASS, SUBTITLE_CLASS, TITLE_CLASS } from './CertificatesSection.styles';
 import type { TCertificatesSectionProps } from './CertificatesSection.types';
 
 const CertificatesSection = ({ data }: TCertificatesSectionProps) => {
@@ -30,9 +30,9 @@ const CertificatesSection = ({ data }: TCertificatesSectionProps) => {
           </Carousel>
         </Reveal>
 
-        <Reveal as="ul" className={`${GRID_CLASS} hidden md:grid`}>
+        <Reveal as="ul" className="hidden md:flex md:flex-wrap md:justify-center md:gap-x-12 md:gap-y-[54px]">
           {items.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} className="cert-grid-item">
               <CertificateCard item={item} buttonLabel={buttonLabel} />
             </li>
           ))}
