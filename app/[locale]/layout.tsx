@@ -64,8 +64,20 @@ const LocaleLayout = async ({ children, params }: TLocaleLayoutProps) => {
   const pathname = headersList.get('x-pathname') ?? '/';
   const slugByLocale = await buildSlugByLocale(pathname, locale, routing.locales);
 
+  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL ?? '';
+  const strapiMediaHost = strapiUrl.replace('https://', '').replace('.strapiapp.com', '.media.strapiapp.com');
+  const strapiMediaOrigin = strapiMediaHost ? `https://${strapiMediaHost}` : null;
+
   return (
     <html lang={locale} className={`${eUkraine.variable} ${eUkraineHead.variable} h-full antialiased`}>
+      <head>
+        {strapiMediaOrigin && (
+          <>
+            <link rel="preconnect" href={strapiMediaOrigin} />
+            <link rel="dns-prefetch" href={strapiMediaOrigin} />
+          </>
+        )}
+      </head>
       <body className="bg-surface-page text-text-primary flex min-h-full flex-col">
         <NextTopLoader color="#4d4d4d" height={4} showSpinner={false} />
         <ScrollToTop />

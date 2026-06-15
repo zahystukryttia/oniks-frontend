@@ -90,6 +90,7 @@ const HeroSection = ({ data }: THeroSectionProps) => {
             fill
             priority
             sizes="100vw"
+            quality={65}
             className={HERO_BACKGROUND_IMAGE_CLASS}
           />
           <div className={HERO_BACKGROUND_OVERLAY_CLASS} aria-hidden />
@@ -154,6 +155,7 @@ const HeroSection = ({ data }: THeroSectionProps) => {
                   priority
                   fetchPriority="high"
                   sizes="(max-width: 768px) 100vw, 50vw"
+                  quality={65}
                   className={IMAGE_CLASS}
                 />
               )}
