@@ -275,7 +275,8 @@ type TStrapiSplitTextBlock = {
 type TStrapiVideoBlock = {
   __component: 'sections.video';
   id: number;
-  video: TStrapiMedia;
+  video: TNullable<TStrapiMedia>;
+  youtubeUrl: TNullable<string>;
   options: TNullable<TStrapiBlockOptions>;
 };
 
