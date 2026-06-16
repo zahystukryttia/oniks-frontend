@@ -4,13 +4,13 @@ import { type NextRequest, NextResponse } from 'next/server';
 const MODEL_TO_TAGS: Record<string, string[]> = {
   page: ['strapi:page'],
   global: ['strapi:global'],
-  'shelter-type': ['strapi:shelter-type'],
-  'cta-block': ['strapi:cta-block'],
+  'shelter-type': ['strapi:shelter-type', 'strapi:page'],
+  'cta-block': ['strapi:cta-block', 'strapi:page', 'strapi:shelter-type'],
   'gallery-block': ['strapi:gallery-block'],
   'social-link': ['strapi:global'],
-  'shared-button': ['strapi:page', 'strapi:cta-block'],
+  'shared-button': ['strapi:page', 'strapi:cta-block', 'strapi:gallery-block', 'strapi:global', 'strapi:shelter-type'],
   article: ['strapi:article'],
-  tag: ['strapi:tag'],
+  tag: ['strapi:tag', 'strapi:article'],
 };
 
 type TStrapiWebhookPayload = {
