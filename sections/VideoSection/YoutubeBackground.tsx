@@ -216,25 +216,40 @@ const YoutubeBackground = ({ youtubeUrl }: TYoutubeBackgroundProps) => {
     const iframe = playerRef.current?.getIframe();
     if (!iframe) return;
 
-    const el = containerRef.current ?? iframe;
-    const iosEl = el as HTMLElement & { webkitRequestFullscreen?: () => void };
+    type TFullscreenEl = HTMLElement & {
+      webkitRequestFullscreen?: () => void;
+      webkitEnterFullscreen?: () => void;
+    };
 
-    if (iosEl.webkitRequestFullscreen) {
-      iosEl.webkitRequestFullscreen();
-    } else if (el.requestFullscreen) {
+    const iframeEl = iframe as TFullscreenEl;
+    const containerEl = containerRef.current as TFullscreenEl | null;
+
+    // iOS: try iframe first, then container
+    if (iframeEl.webkitEnterFullscreen) {
+      iframeEl.webkitEnterFullscreen();
+      return;
+    }
+    if (iframeEl.webkitRequestFullscreen) {
+      iframeEl.webkitRequestFullscreen();
+      return;
+    }
+
+    // Android / desktop
+    const el = containerEl ?? iframeEl;
+    if (el.requestFullscreen) {
       void el.requestFullscreen().then(() => {
         const orientation = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
         void orientation?.lock?.('landscape').catch(() => {});
       });
 
-      const handleFullscreenChange = () => {
+      const onFsChange = () => {
         if (!document.fullscreenElement) {
           const orientation = screen.orientation as ScreenOrientation & { unlock?: () => void };
           orientation?.unlock?.();
-          document.removeEventListener('fullscreenchange', handleFullscreenChange);
+          document.removeEventListener('fullscreenchange', onFsChange);
         }
       };
-      document.addEventListener('fullscreenchange', handleFullscreenChange);
+      document.addEventListener('fullscreenchange', onFsChange);
     }
   };
 
