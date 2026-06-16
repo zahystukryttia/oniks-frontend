@@ -46,7 +46,7 @@ export const generateMetadata = async ({ params }: TLocaleLayoutProps): Promise<
     }),
     title: {
       default: global.defaultSeo?.metaTitle ?? `${global.siteName}`,
-      template: `%s — ${global.siteName}`,
+      template: `%s | ${global.siteName}`,
     },
   };
 };
