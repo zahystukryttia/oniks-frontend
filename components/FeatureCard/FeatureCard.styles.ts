@@ -34,7 +34,7 @@ const TYPOGRAPHY_CLASS: Record<TFeatureCardTypography, { title: string; descript
     description: 'text-[14px] leading-[20px] font-extralight',
   },
   large: {
-    title: 'text-[28px] leading-[36px] xl:text-[32px] xl:leading-[42px] font-bold',
+    title: 'text-[28px] leading-[36px] xl:text-[30px] xl:leading-[40px] font-bold break-all',
     description: 'text-[18px] leading-[28px] font-extralight',
   },
 } as const;
