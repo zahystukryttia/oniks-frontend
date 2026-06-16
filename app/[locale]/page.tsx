@@ -18,13 +18,20 @@ export const generateMetadata = async ({ params }: THomePageProps): Promise<Meta
     return {};
   }
 
-  return buildMetadata({
+  const metadata = buildMetadata({
     seo: page.seo,
     fallbackSeo: global.defaultSeo,
     fallbackOgImage: global.defaultOgImage,
     favicon: global.favicon,
     locale,
   });
+
+  const rawTitle = page.seo?.metaTitle ?? global.defaultSeo?.metaTitle;
+
+  return {
+    ...metadata,
+    title: rawTitle ? `${rawTitle} | ${global.siteName}` : global.siteName,
+  };
 };
 
 const HomePage = async ({ params }: THomePageProps) => {
