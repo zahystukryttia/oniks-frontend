@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
@@ -13,7 +12,6 @@ import ScrollToTop from '@/components/ScrollToTop/ScrollToTop';
 import TopBanner from '@/components/TopBanner/TopBanner';
 import { eUkraine, eUkraineHead } from '@/fonts/eUkraine.font';
 import { ContactFormDataProvider } from '@/lib/contactForm/ContactFormDataContext';
-import { buildSlugByLocale } from '@/lib/i18n/buildSlugByLocale';
 import { routing } from '@/lib/i18n/routing';
 import { SlugByLocaleProvider } from '@/lib/i18n/SlugByLocaleContext';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
@@ -60,9 +58,7 @@ const LocaleLayout = async ({ children, params }: TLocaleLayoutProps) => {
 
   setRequestLocale(locale);
 
-  const [global, headersList] = await Promise.all([getGlobal({ locale }), headers()]);
-  const pathname = headersList.get('x-pathname') ?? '/';
-  const slugByLocale = await buildSlugByLocale(pathname, locale, routing.locales);
+  const global = await getGlobal({ locale });
 
   const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL ?? '';
   const strapiMediaHost = strapiUrl.replace('https://', '').replace('.strapiapp.com', '.media.strapiapp.com');
@@ -83,7 +79,7 @@ const LocaleLayout = async ({ children, params }: TLocaleLayoutProps) => {
         <ScrollToTop />
         <NextIntlClientProvider>
           <ContactFormDataProvider value={global.contactForm}>
-            <SlugByLocaleProvider initialValue={slugByLocale}>
+            <SlugByLocaleProvider initialValue={null}>
               <TopBanner locale={locale} />
               {}
               <div className="relative flex flex-1 flex-col">

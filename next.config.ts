@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
     // Cache optimized images for 30 days (default is 60 seconds)
     minimumCacheTTL: 2592000,
     qualities: [65, 75],
+    // Cap the largest generated image variant at 1920px. The default includes
+    // 2048 and 3840, which made full-bleed images (e.g. the priority Hero
+    // background) download multi-MB 4K assets and hurt LCP. 1920 is plenty for
+    // full-screen retina layouts at q65–75.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
   },
 
   async headers() {
