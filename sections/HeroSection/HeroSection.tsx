@@ -89,7 +89,7 @@ const HeroSection = ({ data }: THeroSectionProps) => {
             alt={backgroundImage!.alternativeText ?? ''}
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, 960px"
             quality={65}
             className={HERO_BACKGROUND_IMAGE_CLASS}
           />

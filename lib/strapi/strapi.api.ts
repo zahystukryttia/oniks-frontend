@@ -38,6 +38,32 @@ const getPageBySlug = async ({ slug, locale }: { slug: string; locale: string })
   return response.data[0] ?? null;
 };
 
+// Lightweight variant of getPageBySlug for the language switcher: pulls only the
+// fields needed to map a slug across locales, instead of the full homePagePopulate
+// (all blocks + media). Shares the same cache tags so the webhook still invalidates it.
+type TPageLocalizations = Pick<TPage, 'slug' | 'locale' | 'localizations'>;
+
+const getPageLocalizationsBySlug = async ({
+  slug,
+  locale,
+}: {
+  slug: string;
+  locale: string;
+}): Promise<TNullable<TPageLocalizations>> => {
+  const response = await strapiFetch<TStrapiCollectionResponse<TPageLocalizations>>('/pages', {
+    query: {
+      locale,
+      filters: { slug: { $eq: slug } },
+      fields: ['slug', 'locale'],
+      populate: { localizations: { fields: ['slug', 'locale'] } },
+      pagination: { pageSize: 1 },
+    },
+    tags: [STRAPI_CACHE_TAG.Page, `${STRAPI_CACHE_TAG.Page}:${slug}:${locale}`],
+  });
+
+  return response.data[0] ?? null;
+};
+
 const getGlobal = cache(async ({ locale }: TFetchByLocale): Promise<TGlobal> => {
   const response = await strapiFetch<TStrapiSingleResponse<TGlobal>>('/global', {
     query: { locale, populate: globalPopulate },
@@ -288,6 +314,7 @@ const getAdjacentArticles = async ({
 export {
   getHomePage,
   getPageBySlug,
+  getPageLocalizationsBySlug,
   getPageSlugs,
   getGlobal,
   getShelterTypes,

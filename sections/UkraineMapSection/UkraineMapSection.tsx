@@ -39,6 +39,8 @@ const UkraineMapSection = ({ data }: TUkraineMapSectionProps) => {
               alt={ukraineMapImage.alternativeText ?? ''}
               width={ukraineMapImage.width ?? 938}
               height={ukraineMapImage.height ?? 557}
+              sizes="(max-width: 768px) 100vw, 940px"
+              quality={75}
               className="mx-auto w-234.5"
             />
           </Reveal>

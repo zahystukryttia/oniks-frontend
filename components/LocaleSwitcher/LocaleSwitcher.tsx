@@ -25,10 +25,25 @@ const LocaleSwitcher = ({ className }: TLocaleSwitcherProps) => {
   const nextLocale = (routing.locales.find((locale) => locale !== activeLocale) ?? activeLocale) as TLocale;
   const nextDisplay = LOCALE_DISPLAY[nextLocale];
 
-  const handleToggle = () => {
-    const targetSlug = slugByLocale?.[nextLocale];
-    let targetHref: string;
+  const handleToggle = async () => {
+    // The slug map is loaded client-side (pages are statically rendered), so on a
+    // fresh page it may not be ready at click time. Prefer the cached map, but if the
+    // target slug is missing, resolve it on demand instead of falling back to the
+    // current path — otherwise locales with different slugs (e.g. kontakty ↔ contacts)
+    // would navigate to a non-existent URL.
+    let targetSlug = slugByLocale?.[nextLocale];
 
+    if (targetSlug === undefined) {
+      try {
+        const res = await fetch(`/api/slug-by-locale?pathname=${encodeURIComponent(pathname)}&locale=${activeLocale}`);
+        const data = (await res.json()) as Record<string, string> | null;
+        targetSlug = data?.[nextLocale];
+      } catch {
+        // Network failure — fall through to the path-based fallback below.
+      }
+    }
+
+    let targetHref: string;
     if (targetSlug !== undefined) {
       const childSegments = pathname.split('/').filter(Boolean).slice(1);
       targetHref = childSegments.length > 0 ? `/${targetSlug}/${childSegments.join('/')}` : `/${targetSlug}`;

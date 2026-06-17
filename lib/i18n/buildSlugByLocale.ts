@@ -1,4 +1,4 @@
-import { getPageBySlug } from '@/lib/strapi/strapi.api';
+import { getPageLocalizationsBySlug } from '@/lib/strapi/strapi.api';
 
 const extractSlugFromPathname = (pathname: string, locales: readonly string[]): string | null => {
   const segments = pathname.split('/').filter(Boolean);
@@ -21,7 +21,7 @@ const buildSlugByLocale = async (
     return null;
   }
 
-  const page = await getPageBySlug({ slug, locale: currentLocale });
+  const page = await getPageLocalizationsBySlug({ slug, locale: currentLocale });
 
   if (!page) {
     return null;
