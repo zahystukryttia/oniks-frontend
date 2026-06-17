@@ -8,7 +8,6 @@ import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
 import SharedCtaButton from '@/components/SharedCtaButton/SharedCtaButton';
 import StatsList from '@/components/StatsList/StatsList';
 import Video from '@/components/Video/Video';
-import { FADE_IN, FADE_IN_UP_SUBTLE } from '@/lib/animations/motion.constants';
 import { Link } from '@/lib/i18n/navigation';
 import { isStrapiVideo, resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 import { cn } from '@/utils/cn.util';
@@ -107,14 +106,12 @@ const HeroSection = ({ data }: THeroSectionProps) => {
         )}
 
         <div className={cn(CONTENT_GRID_CLASS, hasMedia && CONTENT_GRID_WITH_MEDIA_CLASS)}>
-          <Reveal
-            as="div"
+          <div
             className={cn(
               TEXT_COLUMN_CLASS,
               !hasMedia && TEXT_COLUMN_NO_MEDIA_MAX_WIDTH_CLASS[textMaxWidth ?? 'narrow'],
               isOnDarkSurface && HERO_TEXT_ON_DARK_CLASS
             )}
-            variants={FADE_IN_UP_SUBTLE}
           >
             {breadcrumb && (
               <Link href={breadcrumb.href} className={cn(BREADCRUMB_LINK_MOBILE_BASE_CLASS, breadcrumbLinkClass)}>
@@ -134,10 +131,10 @@ const HeroSection = ({ data }: THeroSectionProps) => {
                 )}
               </div>
             )}
-          </Reveal>
+          </div>
 
           {hasMedia && (
-            <Reveal as="div" className={MEDIA_COLUMN_CLASS} variants={FADE_IN}>
+            <div className={MEDIA_COLUMN_CLASS}>
               {mediaIsVideo && (
                 <Video
                   src={mediaUrl}
@@ -159,7 +156,7 @@ const HeroSection = ({ data }: THeroSectionProps) => {
                   className={IMAGE_CLASS}
                 />
               )}
-            </Reveal>
+            </div>
           )}
         </div>
         {hasCtas && (
