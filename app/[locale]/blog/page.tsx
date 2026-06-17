@@ -8,28 +8,44 @@ import BlogSearch from '@/components/BlogSearch/BlogSearch';
 import Button from '@/components/Button/Button';
 import Container from '@/components/Container/Container';
 import Pagination from '@/components/Pagination/Pagination';
+import { routing } from '@/lib/i18n/routing';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
 import { getArticles, getGlobal, getPageBySlug, getTags } from '@/lib/strapi/strapi.api';
 import { renderBlock } from '@/sections/sectionRegistry';
 
 const PAGE_SIZE = 6;
+const MAX_PAGE = 100;
+const MAX_SEARCH_LENGTH = 80;
 
 type TBlogPageProps = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ q?: string; tag?: string | string[]; page?: string }>;
 };
 
-export const generateMetadata = async ({ params }: TBlogPageProps): Promise<Metadata> => {
+export const generateMetadata = async ({ params, searchParams }: TBlogPageProps): Promise<Metadata> => {
   const { locale } = await params;
+  const { q, tag, page: pageParam } = await searchParams;
+  const isFiltered = Boolean(q) || Boolean(tag) || Number(pageParam ?? 1) > 1;
+
   const [page, global] = await Promise.all([getPageBySlug({ slug: 'blog', locale }), getGlobal({ locale })]);
 
-  return buildMetadata({
+  const meta = buildMetadata({
     seo: page?.seo ?? null,
     fallbackSeo: global.defaultSeo,
     fallbackOgImage: global.defaultOgImage,
     favicon: global.favicon,
     locale,
   });
+
+  // Consolidate all filtered/paginated variants onto the clean /blog URL, and tell
+  // crawlers not to index the filter combinations (backs up robots.ts).
+  const blogPath = locale === routing.defaultLocale ? '/blog' : `/${locale}/blog`;
+
+  return {
+    ...meta,
+    alternates: { canonical: blogPath },
+    robots: isFiltered ? { index: false, follow: true } : meta.robots,
+  };
 };
 
 const BlogPage = async ({ params, searchParams }: TBlogPageProps) => {
@@ -37,18 +53,24 @@ const BlogPage = async ({ params, searchParams }: TBlogPageProps) => {
   const { q, tag: tagParam, page: pageParam } = await searchParams;
   setRequestLocale(locale);
 
-  const activeTags = tagParam ? (Array.isArray(tagParam) ? tagParam : [tagParam]) : [];
-  const currentPage = Math.max(1, Number(pageParam ?? 1));
+  // Normalize inputs so the number of distinct Strapi cache keys stays bounded:
+  // dedupe + sort tags (so ?tag=a&tag=b and ?tag=b&tag=a collapse to one key),
+  // clamp the page to a sane range, and cap search length.
+  const rawTags = tagParam ? (Array.isArray(tagParam) ? tagParam : [tagParam]) : [];
+  const activeTags = [...new Set(rawTags)].sort();
+  const parsedPage = Math.floor(Number(pageParam));
+  const currentPage = Number.isFinite(parsedPage) ? Math.min(Math.max(parsedPage, 1), MAX_PAGE) : 1;
+  const search = (q ?? '').trim().slice(0, MAX_SEARCH_LENGTH) || undefined;
 
   const [blogPage, tags, articlesResponse] = await Promise.all([
     getPageBySlug({ slug: 'blog', locale }),
     getTags({ locale }),
-    getArticles({ locale, search: q, tags: activeTags, page: currentPage, pageSize: PAGE_SIZE }),
+    getArticles({ locale, search, tags: activeTags, page: currentPage, pageSize: PAGE_SIZE }),
   ]);
 
   const articles = articlesResponse?.data ?? [];
   const pageCount = articlesResponse?.meta.pagination.pageCount ?? 1;
-  const hasActiveFilter = !!q || activeTags.length > 0;
+  const hasActiveFilter = !!search || activeTags.length > 0;
 
   return (
     <main className="flex flex-1 flex-col">
