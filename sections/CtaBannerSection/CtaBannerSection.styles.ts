@@ -34,7 +34,7 @@ const CONTACT_LABEL_CLASS = 'leading-[1.6] font-extralight';
 
 const CONTACT_VALUES_CLASS = 'flex flex-wrap items-center gap-5 leading-5 font-medium';
 
-const CONTACT_EMAIL_VALUES_CLASS = 'flex flex-wrap gap-5 leading-5 font-medium';
+const CONTACT_EMAIL_VALUES_CLASS = 'flex flex-wrap items-center gap-5 leading-5 font-medium';
 
 const CONTACT_SEPARATOR_CLASS = 'hidden size-1.5 shrink-0 rounded-full bg-current md:inline-block';
 

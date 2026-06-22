@@ -151,10 +151,11 @@ const ContactsRow = ({ contacts, phoneLabel, emailLabel }: TContactsRowProps) =>
           <div className={CONTACT_CONTENT_CLASS}>
             <p className={CONTACT_LABEL_CLASS}>{emailLabel}</p>
             <div className={CONTACT_EMAIL_VALUES_CLASS}>
-              {contacts.emails.map((email) => (
-                <a key={email.id} href={`mailto:${email.value}`}>
-                  {email.value}
-                </a>
+              {contacts.emails.map((email, index) => (
+                <Fragment key={email.id}>
+                  {index > 0 && <span aria-hidden="true" className={CONTACT_SEPARATOR_CLASS} />}
+                  <a href={`mailto:${email.value}`}>{email.value}</a>
+                </Fragment>
               ))}
             </div>
           </div>
