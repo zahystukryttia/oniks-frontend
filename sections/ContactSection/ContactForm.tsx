@@ -98,6 +98,21 @@ const ContactForm = ({ submitLabel, successMessage, onSuccess }: TContactFormPro
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
+      // Mirror the lead into KeyCRM. Failures must not affect the user: Strapi (and its email) already succeeded.
+      void fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          phone: values.phone.trim(),
+          company: values.company?.trim() || undefined,
+          objectType: values.objectType?.trim() || undefined,
+          peopleCount: values.peopleCount,
+          city: values.city.trim(),
+          message: values.message?.trim() || undefined,
+        }),
+      }).catch(() => {});
+
       reset();
       toast.success(successMessage || t('success'));
       onSuccess?.();
