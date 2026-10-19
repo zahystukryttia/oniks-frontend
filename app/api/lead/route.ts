@@ -49,6 +49,7 @@ export async function POST(req: Request) {
 
   const pipelineId = process.env.KEYCRM_PIPELINE_ID;
   const sourceId = process.env.KEYCRM_SOURCE_ID;
+  const statusId = process.env.KEYCRM_STATUS_ID;
 
   try {
     const res = await fetch(KEYCRM_CARDS_URL, {
@@ -70,6 +71,25 @@ export async function POST(req: Request) {
     if (!res.ok) {
       console.error('[lead] KeyCRM error', res.status, await res.text());
       return NextResponse.json({ ok: false }, { status: 502 });
+    }
+
+    // POST /pipelines/cards has no status_id field (cards land in the first status), so move the card explicitly.
+    if (statusId) {
+      const card = await res.json().catch(() => null);
+      if (card?.id && card.status_id !== Number(statusId)) {
+        const moveRes = await fetch(`${KEYCRM_CARDS_URL}/${card.id}`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({ status_id: Number(statusId) }),
+        });
+        if (!moveRes.ok) {
+          console.error('[lead] KeyCRM status update error', moveRes.status, await moveRes.text());
+        }
+      }
     }
 
     return NextResponse.json({ ok: true });
