@@ -77,6 +77,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-T5SZMLG9');`}
         </Script>
         {/* End Google Tag Manager */}
+        {/* Ringostat */}
+        <Script id="ringostat" strategy="afterInteractive">
+          {`(function (d,s,u,e,p) {
+  p=d.getElementsByTagName(s)[0],e=d.createElement(s),
+  e.async=1,e.src=u,p.parentNode.insertBefore(e,p);
+})(document,'script','https://script.ringostat.com/v4/ef/eff847a34b715edc4183b01670e482725ac92ebe.js');
+var pw=function(){
+  if(typeof(ringostatAnalytics)==='undefined'){setTimeout(pw,100);}
+  else{ringostatAnalytics.sendHit('pageview');}
+};
+pw();`}
+        </Script>
+        {/* End Ringostat */}
         {strapiMediaOrigin && (
           <>
             <link rel="preconnect" href={strapiMediaOrigin} />
