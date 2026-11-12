@@ -242,7 +242,7 @@ body {
   right: 0 !important;
 }
 
-/* Ringostat: wrapper ignores clicks, only the button itself stays clickable */
+/* Ringostat phone button: the wrapper ignores clicks so it does not block elements under it; only the button itself stays clickable */
 .rngst_phone_button {
   pointer-events: none;
 }
