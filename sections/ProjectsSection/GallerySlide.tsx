@@ -26,7 +26,7 @@ const GallerySlide = ({ item, onClick }: TGallerySlideProps) => {
     } else if (cover.file) {
       isVideo = isStrapiVideo(cover.file);
       url = resolveStrapiMediaUrl(cover.file.url);
-      alt = cover.file.alternativeText ?? item.title;
+      alt = cover.file.alternativeText || item.title;
     }
   }
 

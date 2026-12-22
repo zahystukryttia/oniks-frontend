@@ -94,9 +94,9 @@ const ProjectListItem = ({ item, isReversed = false }: TProjectListItemProps) =>
   const mobileGallery = gallery.length > 0 && (
     <div className={MOBILE_GALLERY_CLASS}>
       <Carousel ariaLabel={title} loop>
-        {gallery.map((galleryItem) => (
+        {gallery.map((galleryItem, index) => (
           <div key={galleryItem.id} className={SLIDE_WRAPPER_CLASS}>
-            <SlideMedia item={galleryItem} />
+            <SlideMedia item={galleryItem} fallbackAlt={`${title} (${index + 1})`} />
           </div>
         ))}
       </Carousel>
@@ -107,7 +107,7 @@ const ProjectListItem = ({ item, isReversed = false }: TProjectListItemProps) =>
     <div className={DESKTOP_GALLERY_CLASS}>
       <GalleryModal items={gallery} initialIndex={activeIndex} ariaLabel={title}>
         <button type="button" className={MAIN_PREVIEW_BTN_CLASS} aria-label={`Open gallery: ${title}`}>
-          {activeItem && <MainPreview item={activeItem} />}
+          {activeItem && <MainPreview item={activeItem} fallbackAlt={`${title} (${activeIndex + 1})`} />}
           <span className={MAIN_PREVIEW_OVERLAY_CLASS}>
             <ZoomIcon className={ZOOM_ICON_CLASS} />
           </span>
@@ -168,12 +168,16 @@ const ProjectListItem = ({ item, isReversed = false }: TProjectListItemProps) =>
   );
 };
 
-const SlideMedia = ({ item }: { item: TGalleryItem }) => {
+type TMediaProps = { item: TGalleryItem; fallbackAlt: string };
+
+const SlideMedia = ({ item, fallbackAlt }: TMediaProps) => {
   if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
     const thumbSrc = item.cover ? (resolveStrapiMediaUrl(item.cover.url) ?? null) : getYouTubeThumbnail(item.videoUrl);
     return (
       <>
-        {thumbSrc && <Image src={thumbSrc} alt="" fill sizes="100vw" className="object-cover" draggable={false} />}
+        {thumbSrc && (
+          <Image src={thumbSrc} alt={fallbackAlt} fill sizes="100vw" className="object-cover" draggable={false} />
+        )}
         <span className={SLIDE_PLAY_OVERLAY_CLASS}>
           <PlayIcon />
         </span>
@@ -192,16 +196,25 @@ const SlideMedia = ({ item }: { item: TGalleryItem }) => {
   }
 
   return (
-    <Image src={url} alt={file.alternativeText ?? ''} fill sizes="100vw" className="object-cover" draggable={false} />
+    <Image
+      src={url}
+      alt={file.alternativeText || fallbackAlt}
+      fill
+      sizes="100vw"
+      className="object-cover"
+      draggable={false}
+    />
   );
 };
 
-const MainPreview = ({ item }: { item: TGalleryItem }) => {
+const MainPreview = ({ item, fallbackAlt }: TMediaProps) => {
   if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
     const thumbSrc = item.cover ? (resolveStrapiMediaUrl(item.cover.url) ?? null) : getYouTubeThumbnail(item.videoUrl);
     return (
       <>
-        {thumbSrc && <Image src={thumbSrc} alt="" fill sizes="662px" className="object-cover" draggable={false} />}
+        {thumbSrc && (
+          <Image src={thumbSrc} alt={fallbackAlt} fill sizes="662px" className="object-cover" draggable={false} />
+        )}
         <span className={SLIDE_PLAY_OVERLAY_CLASS}>
           <PlayIcon size={40} />
         </span>
@@ -227,7 +240,14 @@ const MainPreview = ({ item }: { item: TGalleryItem }) => {
   }
 
   return (
-    <Image src={url} alt={file.alternativeText ?? ''} fill sizes="662px" className="object-cover" draggable={false} />
+    <Image
+      src={url}
+      alt={file.alternativeText || fallbackAlt}
+      fill
+      sizes="662px"
+      className="object-cover"
+      draggable={false}
+    />
   );
 };
 

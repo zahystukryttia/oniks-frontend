@@ -38,7 +38,7 @@ const getItemThumbnail = (item: TGalleryItem): { url: string | null; isVideo: bo
   return { url: null, isVideo: false };
 };
 
-const ArticleGallery = ({ items }: TArticleGalleryProps) => {
+const ArticleGallery = ({ items, title }: TArticleGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [thumbStart, setThumbStart] = useState(0);
 
@@ -67,12 +67,12 @@ const ArticleGallery = ({ items }: TArticleGalleryProps) => {
 
   return (
     <div className={ROOT_CLASS}>
-      <GalleryModal items={items} initialIndex={activeIndex} ariaLabel="Article gallery">
+      <GalleryModal items={items} initialIndex={activeIndex} ariaLabel={title}>
         <button type="button" className={MAIN_PREVIEW_BTN_CLASS} aria-label="Open gallery">
           {mainUrl ? (
             <Image
               src={mainUrl}
-              alt={activeItem?.file?.alternativeText ?? ''}
+              alt={activeItem?.file?.alternativeText || `${title} (${activeIndex + 1})`}
               fill
               sizes="(min-width: 1024px) 680px, 100vw"
               className="object-cover"

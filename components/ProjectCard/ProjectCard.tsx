@@ -32,7 +32,7 @@ const ProjectCard = ({ item }: TProjectCardProps) => {
     } else if (cover.file) {
       coverIsVideo = isStrapiVideo(cover.file);
       coverUrl = resolveStrapiMediaUrl(cover.file.url);
-      coverAlt = cover.file.alternativeText ?? title ?? '';
+      coverAlt = cover.file.alternativeText || title || '';
     }
   }
 

@@ -85,7 +85,7 @@ const HeroSection = ({ data }: THeroSectionProps) => {
         <>
           <Image
             src={backgroundUrl}
-            alt={backgroundImage!.alternativeText ?? ''}
+            alt={backgroundImage!.alternativeText || title}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 960px"
@@ -146,7 +146,7 @@ const HeroSection = ({ data }: THeroSectionProps) => {
               {!mediaIsVideo && media && (
                 <Image
                   src={mediaUrl}
-                  alt={media.alternativeText ?? ''}
+                  alt={media.alternativeText || title}
                   width={media.width ?? 1200}
                   height={media.height ?? 900}
                   priority

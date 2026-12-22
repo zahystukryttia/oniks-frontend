@@ -19,10 +19,11 @@ import {
 
 type TGallerySlideProps = {
   item: TGalleryItem;
+  fallbackAlt: string;
   onClick: () => void;
 };
 
-const GallerySlide = ({ item, onClick }: TGallerySlideProps) => {
+const GallerySlide = ({ item, fallbackAlt, onClick }: TGallerySlideProps) => {
   if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
     const coverSrc = item.cover ? resolveStrapiMediaUrl(item.cover.url) : getYouTubeThumbnail(item.videoUrl);
     return (
@@ -35,7 +36,7 @@ const GallerySlide = ({ item, onClick }: TGallerySlideProps) => {
         {coverSrc && (
           <Image
             src={coverSrc}
-            alt=""
+            alt={fallbackAlt}
             fill
             sizes="(min-width: 1024px) 590px, 100vw"
             className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -69,7 +70,7 @@ const GallerySlide = ({ item, onClick }: TGallerySlideProps) => {
           {item.cover ? (
             <Image
               src={resolveStrapiMediaUrl(item.cover.url)!}
-              alt=""
+              alt={fallbackAlt}
               fill
               sizes="(min-width: 1024px) 590px, 100vw"
               className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -86,7 +87,7 @@ const GallerySlide = ({ item, onClick }: TGallerySlideProps) => {
         <>
           <Image
             src={url}
-            alt={file.alternativeText ?? ''}
+            alt={file.alternativeText || fallbackAlt}
             fill
             sizes="(min-width: 1024px) 590px, 100vw"
             className="object-cover transition-transform duration-300 group-hover:scale-105"

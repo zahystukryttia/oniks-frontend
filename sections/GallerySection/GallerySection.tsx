@@ -44,7 +44,12 @@ const GallerySection = ({ data }: TGallerySectionProps) => {
             breakpoints={{ 1024: { slidesPerView: 2, spaceBetween: 20 } }}
           >
             {items.map((item, index) => (
-              <GallerySlide key={item.id} item={item} onClick={() => setModalIndex(index)} />
+              <GallerySlide
+                key={item.id}
+                item={item}
+                fallbackAlt={`${title} (${index + 1})`}
+                onClick={() => setModalIndex(index)}
+              />
             ))}
           </Carousel>
 
@@ -60,6 +65,7 @@ const GallerySection = ({ data }: TGallerySectionProps) => {
         <GalleryModal
           key={modalIndex}
           items={items}
+          ariaLabel={title}
           initialIndex={modalIndex}
           isOpen
           onClose={() => setModalIndex(null)}

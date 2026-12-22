@@ -68,7 +68,7 @@ const AboutSection = ({ data }: TAboutSectionProps) => {
             {!isYoutube && !mediaIsVideo && media && mediaUrl && (
               <Image
                 src={mediaUrl}
-                alt={media.alternativeText ?? ''}
+                alt={media.alternativeText || title}
                 width={media.width ?? 1200}
                 height={media.height ?? 900}
                 className={IMAGE_CLASS}

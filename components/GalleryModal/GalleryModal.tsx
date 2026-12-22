@@ -119,7 +119,7 @@ const GalleryModal = ({
             )}
 
             <div className={MEDIA_WRAPPER_CLASS}>
-              {activeItem && <ModalMediaItem item={activeItem} />}
+              {activeItem && <ModalMediaItem item={activeItem} fallbackAlt={ariaLabel} />}
               {adjacentImageUrls.map((url) => (
                 <Image
                   key={url}
@@ -163,7 +163,7 @@ const GalleryModal = ({
   );
 };
 
-const ModalMediaItem = ({ item }: { item: TGalleryItem }) => {
+const ModalMediaItem = ({ item, fallbackAlt }: { item: TGalleryItem; fallbackAlt: string }) => {
   if (item.videoUrl && isYouTubeUrl(item.videoUrl)) {
     const embedUrl = getYouTubeEmbedUrl(item.videoUrl);
     return <YoutubeEmbed src={embedUrl ?? ''} />;
@@ -194,7 +194,7 @@ const ModalMediaItem = ({ item }: { item: TGalleryItem }) => {
     <Image
       key={file.id}
       src={url}
-      alt={file.alternativeText ?? ''}
+      alt={file.alternativeText || fallbackAlt}
       fill
       sizes="(min-width: 1024px) 900px, 100vw"
       className="object-cover"

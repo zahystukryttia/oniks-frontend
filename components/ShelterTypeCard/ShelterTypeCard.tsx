@@ -31,11 +31,10 @@ const ShelterTypeCard = ({ item, shelterHref, buttonLabel }: TShelterTypeCardPro
         <div className={IMAGE_WRAPPER_CLASS}>
           <Image
             src={resolveStrapiMediaUrl(image.url)!}
-            alt={image.alternativeText ?? ''}
+            alt={image.alternativeText || name}
             width={image.width ?? 436}
             height={image.height ?? 300}
             className={IMAGE_CLASS}
-            aria-hidden="true"
             draggable={false}
           />
         </div>

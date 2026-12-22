@@ -36,7 +36,7 @@ const UkraineMapSection = ({ data }: TUkraineMapSectionProps) => {
           <Reveal variants={FADE_IN}>
             <Image
               src={ukraineMapUrl ?? ''}
-              alt={ukraineMapImage.alternativeText ?? ''}
+              alt={ukraineMapImage.alternativeText || title}
               width={ukraineMapImage.width ?? 938}
               height={ukraineMapImage.height ?? 557}
               sizes="(max-width: 768px) 100vw, 940px"

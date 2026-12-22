@@ -163,7 +163,7 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
             <div className="relative aspect-video w-full overflow-hidden rounded-3xl">
               <Image
                 src={coverUrl}
-                alt={coverImage?.alternativeText ?? title}
+                alt={coverImage?.alternativeText || title}
                 fill
                 sizes="(min-width: 1024px) 680px, 100vw"
                 className="object-cover"
@@ -174,7 +174,7 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
 
           {body && <RichText content={body} className={BODY_CLASS} />}
 
-          {gallery.length > 0 && <ArticleGallery items={gallery} />}
+          {gallery.length > 0 && <ArticleGallery items={gallery} title={title} />}
 
           <ArticleShare />
 

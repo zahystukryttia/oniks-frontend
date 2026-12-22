@@ -45,7 +45,7 @@ const ShelterTypeListCard = ({
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt={image?.alternativeText ?? ''}
+            alt={image?.alternativeText || name}
             fill
             className="object-cover"
             sizes="(min-width: 1280px) 620px, (min-width: 1024px) 45vw, 100vw"
