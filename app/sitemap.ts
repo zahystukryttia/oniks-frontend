@@ -6,6 +6,9 @@ import { getGlobal, getSitemapEntries } from '@/lib/strapi/strapi.api';
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://structurasafe.com').replace(/\/$/, '');
 const BLOG_SLUG = 'blog';
 
+// The webhook's tag revalidation did not refresh this prerendered route, so also rebuild it hourly.
+export const revalidate = 3600;
+
 type TLocalizedUrl = {
   // Strapi 5 keeps the same documentId across locales, so it pairs translations
   // even though their slugs differ (e.g. /kontakty ↔ /en/contacts).

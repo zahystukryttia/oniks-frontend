@@ -349,6 +349,8 @@ const getSitemapEntries = async ({
         pagination: { page, pageSize: 100 },
       },
       tags: [COLLECTION_CACHE_TAG[collection]],
+      // Matches the hourly rebuild of app/sitemap.ts, which would otherwise reuse the cached data.
+      revalidate: 3600,
     });
 
     entries.push(...response.data);
