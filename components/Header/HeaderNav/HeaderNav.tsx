@@ -44,7 +44,7 @@ const useIsNavItemActive = (itemHref: string) => {
 
   if (!slugByLocale) return false;
 
-  const slugValues = Object.values(slugByLocale);
+  const slugValues = Object.values(slugByLocale).map((path) => path.split('/')[0]);
   const hrefTopSlug = itemHref.split('/').filter(Boolean)[0] ?? '';
   const pathnameTopSlug = pathname.split('/').filter(Boolean)[0] ?? '';
 

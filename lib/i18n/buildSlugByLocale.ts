@@ -1,38 +1,63 @@
-import { getPageLocalizationsBySlug } from '@/lib/strapi/strapi.api';
+import { getLocalizationsBySlug } from '@/lib/strapi/strapi.api';
 
-const extractSlugFromPathname = (pathname: string, locales: readonly string[]): string | null => {
-  const segments = pathname.split('/').filter(Boolean);
+const BLOG_SLUG = 'blog';
 
-  const firstSegment = segments[0];
-  const hasLocalePrefix = firstSegment !== undefined && locales.includes(firstSegment);
-  const slugSegment = hasLocalePrefix ? segments[1] : segments[0];
+// Maps every locale to the path of the current URL's translation, without the
+// locale prefix: { uk: 'kontakty', en: 'contacts' } or { uk: 'blog/a', en: 'blog/b' }.
+type TPathByLocale = Record<string, string>;
 
-  return slugSegment ?? null;
+type TLookup = Parameters<typeof getLocalizationsBySlug>[0];
+
+const getSlugsByLocale = async (lookup: TLookup): Promise<TPathByLocale | null> => {
+  const entry = await getLocalizationsBySlug(lookup);
+
+  if (!entry) {
+    return null;
+  }
+
+  return Object.fromEntries(
+    [entry, ...(entry.localizations ?? [])].map((localization) => [localization.locale, localization.slug])
+  );
 };
 
 const buildSlugByLocale = async (
   pathname: string,
   currentLocale: string,
   locales: readonly string[]
-): Promise<Record<string, string> | null> => {
-  const slug = extractSlugFromPathname(pathname, locales);
+): Promise<TPathByLocale | null> => {
+  const segments = pathname.split('/').filter(Boolean);
 
-  if (slug === null) {
+  if (segments[0] !== undefined && locales.includes(segments[0])) {
+    segments.shift();
+  }
+
+  const [slug, childSlug] = segments;
+
+  if (slug === undefined) {
     return null;
   }
 
-  const page = await getPageLocalizationsBySlug({ slug, locale: currentLocale });
+  const parents = await getSlugsByLocale({ collection: 'pages', slug, locale: currentLocale });
 
-  if (!page) {
-    return null;
+  if (!parents || childSlug === undefined) {
+    return parents;
   }
 
-  const slugByLocale: Record<string, string> = { [page.locale]: page.slug };
-  for (const localization of page.localizations ?? []) {
-    slugByLocale[localization.locale] = localization.slug;
-  }
+  // Child routes are either blog articles or shelter types, each with its own slugs.
+  const children = await getSlugsByLocale({
+    collection: slug === BLOG_SLUG ? 'articles' : 'shelter-types',
+    slug: childSlug,
+    locale: currentLocale,
+  });
 
-  return slugByLocale;
+  return Object.fromEntries(
+    Object.entries(parents).map(([locale, parent]) => {
+      const child = children?.[locale];
+
+      // Without a translation, fall back to the listing page instead of a 404.
+      return [locale, child ? `${parent}/${child}` : parent];
+    })
+  );
 };
 
-export { buildSlugByLocale, extractSlugFromPathname };
+export { buildSlugByLocale };

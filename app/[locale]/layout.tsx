@@ -112,7 +112,7 @@ pw();`}
         <ScrollToTop />
         <NextIntlClientProvider>
           <ContactFormDataProvider value={global.contactForm}>
-            <SlugByLocaleProvider initialValue={null}>
+            <SlugByLocaleProvider>
               <TopBanner locale={locale} />
               {}
               <div className="relative flex flex-1 flex-col">

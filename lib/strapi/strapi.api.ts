@@ -38,19 +38,30 @@ const getPageBySlug = async ({ slug, locale }: { slug: string; locale: string })
   return response.data[0] ?? null;
 };
 
-// Lightweight variant of getPageBySlug for the language switcher: pulls only the
-// fields needed to map a slug across locales, instead of the full homePagePopulate
-// (all blocks + media). Shares the same cache tags so the webhook still invalidates it.
-type TPageLocalizations = Pick<TPage, 'slug' | 'locale' | 'localizations'>;
+// Lightweight lookup for the language switcher: pulls only the fields needed to
+// map a slug across locales. Shares cache tags with the full queries, so the
+// webhook still invalidates it.
+type TLocalizedCollection = 'pages' | 'shelter-types' | 'articles';
 
-const getPageLocalizationsBySlug = async ({
+type TEntryLocalizations = Pick<TPage, 'slug' | 'locale' | 'localizations'>;
+
+const COLLECTION_CACHE_TAG: Record<TLocalizedCollection, string> = {
+  pages: STRAPI_CACHE_TAG.Page,
+  'shelter-types': STRAPI_CACHE_TAG.ShelterType,
+  articles: STRAPI_CACHE_TAG.Article,
+};
+
+const getLocalizationsBySlug = async ({
+  collection,
   slug,
   locale,
 }: {
+  collection: TLocalizedCollection;
   slug: string;
   locale: string;
-}): Promise<TNullable<TPageLocalizations>> => {
-  const response = await strapiFetch<TStrapiCollectionResponse<TPageLocalizations>>('/pages', {
+}): Promise<TNullable<TEntryLocalizations>> => {
+  const tag = COLLECTION_CACHE_TAG[collection];
+  const response = await strapiFetch<TStrapiCollectionResponse<TEntryLocalizations>>(`/${collection}`, {
     query: {
       locale,
       filters: { slug: { $eq: slug } },
@@ -58,7 +69,7 @@ const getPageLocalizationsBySlug = async ({
       populate: { localizations: { fields: ['slug', 'locale'] } },
       pagination: { pageSize: 1 },
     },
-    tags: [STRAPI_CACHE_TAG.Page, `${STRAPI_CACHE_TAG.Page}:${slug}:${locale}`],
+    tags: [tag, `${tag}:${slug}:${locale}`],
   });
 
   return response.data[0] ?? null;
@@ -311,8 +322,6 @@ const getAdjacentArticles = async ({
   };
 };
 
-type TSitemapCollection = 'pages' | 'shelter-types' | 'articles';
-
 type TSitemapEntry = {
   documentId: string;
   slug: string;
@@ -320,17 +329,11 @@ type TSitemapEntry = {
   seo: TNullable<{ preventIndexing: TNullable<boolean> }>;
 };
 
-const SITEMAP_CACHE_TAG: Record<TSitemapCollection, string> = {
-  pages: STRAPI_CACHE_TAG.Page,
-  'shelter-types': STRAPI_CACHE_TAG.ShelterType,
-  articles: STRAPI_CACHE_TAG.Article,
-};
-
 const getSitemapEntries = async ({
   collection,
   locale,
 }: {
-  collection: TSitemapCollection;
+  collection: TLocalizedCollection;
   locale: string;
 }): Promise<TSitemapEntry[]> => {
   const entries: TSitemapEntry[] = [];
@@ -345,7 +348,7 @@ const getSitemapEntries = async ({
         populate: { seo: { fields: ['preventIndexing'] } },
         pagination: { page, pageSize: 100 },
       },
-      tags: [SITEMAP_CACHE_TAG[collection]],
+      tags: [COLLECTION_CACHE_TAG[collection]],
     });
 
     entries.push(...response.data);
@@ -359,7 +362,7 @@ const getSitemapEntries = async ({
 export {
   getHomePage,
   getPageBySlug,
-  getPageLocalizationsBySlug,
+  getLocalizationsBySlug,
   getPageSlugs,
   getGlobal,
   getShelterTypes,

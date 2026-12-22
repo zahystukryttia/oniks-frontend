@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale } from 'next-intl';
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 import { usePathname } from '@/lib/i18n/navigation';
 import type { TNullable } from '@/types/utility.type';
@@ -10,38 +10,27 @@ type TSlugByLocaleValue = TNullable<Record<string, string>>;
 
 const SlugByLocaleContext = createContext<TSlugByLocaleValue>(null);
 
-type TSlugByLocaleProviderProps = {
-  initialValue: TSlugByLocaleValue;
-  children: ReactNode;
-};
-
-const SlugByLocaleProvider = ({ initialValue, children }: TSlugByLocaleProviderProps) => {
+const SlugByLocaleProvider = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
   const activeLocale = useLocale();
-  const [slugByLocale, setSlugByLocale] = useState(initialValue);
-
-  const lastFetchedPathname = useRef(initialValue ? pathname : null);
-  const lastFetchedLocale = useRef(initialValue ? activeLocale : null);
+  const requestKey = `${activeLocale}:${pathname}`;
+  const [result, setResult] = useState<{ key: string; value: TSlugByLocaleValue }>({ key: '', value: null });
 
   useEffect(() => {
-    if (pathname === lastFetchedPathname.current && activeLocale === lastFetchedLocale.current) {
-      return;
-    }
-
-    lastFetchedPathname.current = pathname;
-    lastFetchedLocale.current = activeLocale;
-
     const controller = new AbortController();
 
     fetch(`/api/slug-by-locale?pathname=${encodeURIComponent(pathname)}&locale=${activeLocale}`, {
       signal: controller.signal,
     })
       .then((res) => res.json())
-      .then((data: TSlugByLocaleValue) => setSlugByLocale(data))
+      .then((value: TSlugByLocaleValue) => setResult({ key: requestKey, value }))
       .catch(() => {});
 
     return () => controller.abort();
-  }, [pathname, activeLocale]);
+  }, [pathname, activeLocale, requestKey]);
+
+  // Never hand out the previous page's map while the new one is loading.
+  const slugByLocale = result.key === requestKey ? result.value : null;
 
   return <SlugByLocaleContext.Provider value={slugByLocale}>{children}</SlugByLocaleContext.Provider>;
 };

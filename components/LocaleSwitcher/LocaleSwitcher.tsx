@@ -31,25 +31,19 @@ const LocaleSwitcher = ({ className }: TLocaleSwitcherProps) => {
     // target slug is missing, resolve it on demand instead of falling back to the
     // current path — otherwise locales with different slugs (e.g. kontakty ↔ contacts)
     // would navigate to a non-existent URL.
-    let targetSlug = slugByLocale?.[nextLocale];
+    let targetPath = slugByLocale?.[nextLocale];
 
-    if (targetSlug === undefined) {
+    if (targetPath === undefined) {
       try {
         const res = await fetch(`/api/slug-by-locale?pathname=${encodeURIComponent(pathname)}&locale=${activeLocale}`);
         const data = (await res.json()) as Record<string, string> | null;
-        targetSlug = data?.[nextLocale];
+        targetPath = data?.[nextLocale];
       } catch {
         // Network failure — fall through to the path-based fallback below.
       }
     }
 
-    let targetHref: string;
-    if (targetSlug !== undefined) {
-      const childSegments = pathname.split('/').filter(Boolean).slice(1);
-      targetHref = childSegments.length > 0 ? `/${targetSlug}/${childSegments.join('/')}` : `/${targetSlug}`;
-    } else {
-      targetHref = pathname;
-    }
+    const targetHref = targetPath !== undefined ? `/${targetPath}` : pathname;
 
     startTransition(() => {
       router.replace(targetHref, { locale: nextLocale });

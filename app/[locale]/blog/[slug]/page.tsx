@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import ArticleBackButton from '@/components/ArticleBackButton/ArticleBackButton';
@@ -10,9 +10,16 @@ import ArticleShare from '@/components/ArticleShare/ArticleShare';
 import Badge from '@/components/Badge/Badge';
 import Container from '@/components/Container/Container';
 import RichText from '@/components/RichText/RichText';
+import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
-import { getAdjacentArticles, getArticleBySlug, getArticleSlugs, getGlobal } from '@/lib/strapi/strapi.api';
+import {
+  getAdjacentArticles,
+  getArticleBySlug,
+  getArticleSlugs,
+  getGlobal,
+  getLocalizationsBySlug,
+} from '@/lib/strapi/strapi.api';
 import { resolveStrapiMediaUrl } from '@/lib/strapi/strapi.media';
 import { BODY_CLASS } from '@/sections/ProseSection/ProseSection.styles';
 
@@ -48,6 +55,21 @@ export const generateMetadata = async ({ params }: TArticlePageProps): Promise<M
   });
 };
 
+// A URL can carry the slug of another language (e.g. /en/blog/<ukrainian-slug>).
+// Returns the path of the matching translation, if there is one.
+const findTranslatedPath = async (slug: string, locale: string): Promise<string | null> => {
+  for (const sourceLocale of routing.locales.filter((item) => item !== locale)) {
+    const entry = await getLocalizationsBySlug({ collection: 'articles', slug, locale: sourceLocale });
+    const translation = entry?.localizations?.find((item) => item.locale === locale);
+
+    if (translation) {
+      return getPathname({ href: `/blog/${translation.slug}`, locale });
+    }
+  }
+
+  return null;
+};
+
 const ArticlePage = async ({ params }: TArticlePageProps) => {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -57,7 +79,11 @@ const ArticlePage = async ({ params }: TArticlePageProps) => {
     getTranslations({ locale, namespace: 'blog.article' }),
   ]);
 
-  if (!article) notFound();
+  if (!article) {
+    const translatedPath = await findTranslatedPath(slug, locale);
+    if (translatedPath) permanentRedirect(translatedPath);
+    notFound();
+  }
 
   const { prev, next } = await getAdjacentArticles({ locale, slug, publishedAt: article.publishedAt });
 
