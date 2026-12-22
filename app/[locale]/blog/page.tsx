@@ -8,7 +8,7 @@ import BlogSearch from '@/components/BlogSearch/BlogSearch';
 import Button from '@/components/Button/Button';
 import Container from '@/components/Container/Container';
 import Pagination from '@/components/Pagination/Pagination';
-import { routing } from '@/lib/i18n/routing';
+import { buildAlternates, toPathByLocale } from '@/lib/seo/buildAlternates';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
 import { getArticles, getGlobal, getPageBySlug, getTags } from '@/lib/strapi/strapi.api';
 import { renderBlock } from '@/sections/sectionRegistry';
@@ -29,21 +29,24 @@ export const generateMetadata = async ({ params, searchParams }: TBlogPageProps)
 
   const [page, global] = await Promise.all([getPageBySlug({ slug: 'blog', locale }), getGlobal({ locale })]);
 
+  // Filtered and paginated variants are consolidated onto the clean /blog URL.
   const meta = buildMetadata({
     seo: page?.seo ?? null,
     fallbackSeo: global.defaultSeo,
     fallbackOgImage: global.defaultOgImage,
     favicon: global.favicon,
     locale,
+    alternates: page
+      ? buildAlternates(
+          locale,
+          toPathByLocale(page, (slug) => slug)
+        )
+      : undefined,
   });
 
-  // Consolidate all filtered/paginated variants onto the clean /blog URL, and tell
-  // crawlers not to index the filter combinations (backs up robots.ts).
-  const blogPath = locale === routing.defaultLocale ? '/blog' : `/${locale}/blog`;
-
+  // Crawlers are told not to index the filter combinations.
   return {
     ...meta,
-    alternates: { canonical: blogPath },
     robots: isFiltered ? { index: false, follow: true } : meta.robots,
   };
 };

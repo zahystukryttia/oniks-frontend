@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 
+import { buildAlternates, toPathByLocale } from '@/lib/seo/buildAlternates';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
 import { getGlobal, getHomePage } from '@/lib/strapi/strapi.api';
 import { renderBlock } from '@/sections/sectionRegistry';
@@ -24,6 +25,10 @@ export const generateMetadata = async ({ params }: THomePageProps): Promise<Meta
     fallbackOgImage: global.defaultOgImage,
     favicon: global.favicon,
     locale,
+    alternates: buildAlternates(
+      locale,
+      toPathByLocale(page, () => '')
+    ),
   });
 
   const rawTitle = page.seo?.metaTitle ?? global.defaultSeo?.metaTitle;

@@ -12,6 +12,7 @@ import Container from '@/components/Container/Container';
 import RichText from '@/components/RichText/RichText';
 import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
+import { buildAlternates, toPathByLocale } from '@/lib/seo/buildAlternates';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
 import {
   getAdjacentArticles,
@@ -42,7 +43,11 @@ export const generateStaticParams = async () => {
 
 export const generateMetadata = async ({ params }: TArticlePageProps): Promise<Metadata> => {
   const { locale, slug } = await params;
-  const [article, global] = await Promise.all([getArticleBySlug({ slug, locale }), getGlobal({ locale })]);
+  const [article, global, localized] = await Promise.all([
+    getArticleBySlug({ slug, locale }),
+    getGlobal({ locale }),
+    getLocalizationsBySlug({ collection: 'articles', slug, locale }),
+  ]);
 
   if (!article) return {};
 
@@ -52,6 +57,12 @@ export const generateMetadata = async ({ params }: TArticlePageProps): Promise<M
     fallbackOgImage: article.coverImage ?? global.defaultOgImage,
     favicon: global.favicon,
     locale,
+    alternates: localized
+      ? buildAlternates(
+          locale,
+          toPathByLocale(localized, (articleSlug) => `blog/${articleSlug}`)
+        )
+      : undefined,
   });
 };
 

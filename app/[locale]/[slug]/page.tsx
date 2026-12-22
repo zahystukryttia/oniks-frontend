@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 
 import { routing } from '@/lib/i18n/routing';
+import { buildAlternates, toPathByLocale } from '@/lib/seo/buildAlternates';
 import { buildMetadata } from '@/lib/seo/buildMetadata';
 import { getGlobal, getPageBySlug, getPageSlugs } from '@/lib/strapi/strapi.api';
 import { renderBlock } from '@/sections/sectionRegistry';
@@ -39,6 +40,11 @@ export const generateMetadata = async ({ params }: TDynamicPageProps): Promise<M
     fallbackOgImage: global.defaultOgImage,
     favicon: global.favicon,
     locale,
+    alternates: buildAlternates(
+      locale,
+      // The home page is also reachable by its slug; point that copy to the root.
+      toPathByLocale(page, (pageSlug) => (slug === global.homeSlug ? '' : pageSlug))
+    ),
   });
 };
 

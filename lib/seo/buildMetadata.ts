@@ -11,13 +11,22 @@ type TBuildMetadataInput = {
   fallbackOgImage: TNullable<TStrapiMedia>;
   favicon: TNullable<TStrapiMedia>;
   locale: string;
+  alternates?: Metadata['alternates'];
 };
 
-const buildMetadata = ({ favicon, fallbackOgImage, fallbackSeo, locale, seo }: TBuildMetadataInput): Metadata => {
+const buildMetadata = ({
+  alternates,
+  favicon,
+  fallbackOgImage,
+  fallbackSeo,
+  locale,
+  seo,
+}: TBuildMetadataInput): Metadata => {
   const title = seo?.metaTitle ?? fallbackSeo?.metaTitle;
   const description = seo?.metaDescription ?? fallbackSeo?.metaDescription;
   const keywords = seo?.keywords ?? fallbackSeo?.keywords ?? undefined;
-  const canonical = seo?.canonicalURL ?? undefined;
+  // A canonical set in the CMS wins over the generated one.
+  const canonical = seo?.canonicalURL || alternates?.canonical;
   const preventIndexing = seo?.preventIndexing ?? false;
 
   const ogMedia = seo?.metaImage ?? fallbackOgImage;
@@ -43,7 +52,7 @@ const buildMetadata = ({ favicon, fallbackOgImage, fallbackSeo, locale, seo }: T
     robots: preventIndexing
       ? { index: false, follow: false, googleBot: { index: false, follow: false } }
       : { index: true, follow: true },
-    alternates: canonical ? { canonical } : undefined,
+    alternates: canonical ? { ...alternates, canonical } : undefined,
     openGraph: {
       title: title ?? undefined,
       description: description ?? undefined,
