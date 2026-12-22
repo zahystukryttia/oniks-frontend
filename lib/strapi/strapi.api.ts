@@ -311,6 +311,51 @@ const getAdjacentArticles = async ({
   };
 };
 
+type TSitemapCollection = 'pages' | 'shelter-types' | 'articles';
+
+type TSitemapEntry = {
+  documentId: string;
+  slug: string;
+  updatedAt: string;
+  seo: TNullable<{ preventIndexing: TNullable<boolean> }>;
+};
+
+const SITEMAP_CACHE_TAG: Record<TSitemapCollection, string> = {
+  pages: STRAPI_CACHE_TAG.Page,
+  'shelter-types': STRAPI_CACHE_TAG.ShelterType,
+  articles: STRAPI_CACHE_TAG.Article,
+};
+
+const getSitemapEntries = async ({
+  collection,
+  locale,
+}: {
+  collection: TSitemapCollection;
+  locale: string;
+}): Promise<TSitemapEntry[]> => {
+  const entries: TSitemapEntry[] = [];
+  let page = 1;
+  let pageCount = 1;
+
+  do {
+    const response = await strapiFetch<TStrapiCollectionResponse<TSitemapEntry>>(`/${collection}`, {
+      query: {
+        locale,
+        fields: ['slug', 'updatedAt'],
+        populate: { seo: { fields: ['preventIndexing'] } },
+        pagination: { page, pageSize: 100 },
+      },
+      tags: [SITEMAP_CACHE_TAG[collection]],
+    });
+
+    entries.push(...response.data);
+    pageCount = response.meta.pagination.pageCount;
+    page += 1;
+  } while (page <= pageCount);
+
+  return entries;
+};
+
 export {
   getHomePage,
   getPageBySlug,
@@ -327,4 +372,5 @@ export {
   getArticleBySlug,
   getArticleSlugs,
   getAdjacentArticles,
+  getSitemapEntries,
 };

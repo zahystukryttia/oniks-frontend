@@ -1,16 +1,16 @@
 import type { MetadataRoute } from 'next';
 
-// Blog search/filter/pagination generate an unbounded number of query-string URLs
-// (?q=, ?tag=, ?page=). Letting crawlers walk them wastes crawl budget and, more
-// importantly, multiplies Strapi Data Cache misses (each unique combination is a
-// separate cache key → a separate upstream request). None of these URLs need to be
-// indexed, so we keep bots off any query-string URL while allowing the clean paths.
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://structurasafe.com').replace(/\/$/, '');
+
+// Query-string URLs must stay crawlable: optimized images are served from
+// /_next/image?url=…. Filtered/paginated blog variants are already kept out of the
+// index by `noindex` and a canonical in the blog page metadata.
 const robots = (): MetadataRoute.Robots => ({
   rules: {
     userAgent: '*',
     allow: '/',
-    disallow: '/*?',
   },
+  sitemap: `${SITE_URL}/sitemap.xml`,
 });
 
 export default robots;
